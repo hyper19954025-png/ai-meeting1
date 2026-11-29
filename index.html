@@ -951,7 +951,7 @@ select {
 
 
 /* ---------- v1.6 三頁左右滑動導覽 ---------- */
-.page-viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; touch-action: pan-y; }
+.page-viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; touch-action: pan-x pan-y; }
 .page-track { display: flex; width: 300%; height: 100%; transform: translateX(-33.333333%); transition: transform .38s cubic-bezier(.22,1,.36,1); will-change: transform; }
 .page-track[data-page="settings"] { transform: translateX(0); }
 .page-track[data-page="main"] { transform: translateX(-33.333333%); }
