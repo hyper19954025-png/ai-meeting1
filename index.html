@@ -134,7 +134,9 @@ button { cursor: pointer; border: none; background: none; }
   max-width: 100%;
 }
 
-.top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.page-switch-btn { min-height: 32px; padding: 0 9px; border: 1px solid rgba(124,108,255,.55); border-radius: 9px; color: #d8d2ff; background: rgba(124,108,255,.16); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.page-switch-btn:active { transform: scale(.95); background: rgba(124,108,255,.28); }
 
 .pill {
   height: 32px;
@@ -952,10 +954,10 @@ select {
 
 /* ---------- v1.6 三頁左右滑動導覽 ---------- */
 .page-viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; touch-action: pan-y; }
-.page-track { display: flex; width: 300%; height: 100%; transform: translate3d(-33.333333%, 0, 0); transition: transform .38s cubic-bezier(.22,1,.36,1); will-change: transform; }
-.page-track[data-page="settings"] { transform: translate3d(0, 0, 0); }
-.page-track[data-page="main"] { transform: translate3d(-33.333333%, 0, 0); }
-.page-track[data-page="projects"] { transform: translate3d(-66.666667%, 0, 0); }
+.page-track { display: flex; width: 300%; height: 100%; transform: translateX(-33.333333%); transition: transform .38s cubic-bezier(.22,1,.36,1); will-change: transform; }
+.page-track[data-page="settings"] { transform: translateX(0); }
+.page-track[data-page="main"] { transform: translateX(-33.333333%); }
+.page-track[data-page="projects"] { transform: translateX(-66.666667%); }
 .app-page { flex: 0 0 33.333333%; min-width: 0; height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
 .page-settings, .page-projects { background: #0b0d13; }
 .page-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; padding: calc(10px + var(--safe-t)) 14px 10px; border-bottom: 1px solid var(--line-soft); background: rgba(8,9,13,.9); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 2; }
@@ -1218,7 +1220,7 @@ html, body {
   padding-right: 12px;
 }
 
-/* v3.2.0 multi-domain teams and dynamic seats */
+/* v3.2.1 multi-domain teams and dynamic seats */
 .team-tabs {
   display: flex;
   gap: 7px;
@@ -1308,7 +1310,7 @@ html, body {
 }
 
 
-/* ---------- v3.2.0 resilience and iOS viewport fixes ---------- */
+/* ---------- v3.2.1 resilience and iOS viewport fixes ---------- */
 :root { --vh: 1vh; }
 html, body { background: var(--bg) !important; }
 input, textarea, select { font-size: 16px !important; }
@@ -1327,7 +1329,7 @@ input, textarea, select { font-size: 16px !important; }
 #pause-banner.show { transform: translate(-50%,0); }
 @media (max-width: 460px) { .offline-overlay { bottom: calc(36px + 8px); } }
 
-/* ---------- v3.2.0 project isolation ---------- */
+/* ---------- v3.2.1 project isolation ---------- */
 .project-transitioning { opacity: .08; transition: opacity .12s ease-out; pointer-events: none; }
 .project-clear-btn { margin-left: 4px; color: #ff8f9c !important; }
 .project-item.selected { border-color: rgba(124,108,255,.62); box-shadow: 0 0 0 1px rgba(124,108,255,.12); }
@@ -1339,7 +1341,7 @@ input, textarea, select { font-size: 16px !important; }
 
 .section-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
 
-/* ---------- v3.2.0 emergency scroll/composer recovery ---------- */
+/* ---------- v3.2.1 emergency scroll/composer recovery ---------- */
 html, body {
   position: static;
   overflow: visible;
@@ -1383,7 +1385,7 @@ html, body {
   overscroll-behavior-x: contain;
   overscroll-behavior-y: none;
 }
-/* v3.2.0 model selectors and per-channel sync */
+/* v3.2.1 model selectors and per-channel sync */
 .provider-sync-row{display:flex;align-items:center;gap:7px}.provider-sync-row select{min-width:0;flex:1}.model-select-wrap{display:flex;flex-direction:column;gap:6px}.model-select-wrap select,.custom-model-input{width:100%;font-size:16px!important}.custom-model-input[hidden]{display:none}.member-editor .mini-btn{flex:none;padding:6px 8px;font-size:11px;white-space:nowrap}
 
 </style>
@@ -1393,7 +1395,7 @@ html, body {
   <div class="page-viewport" id="pageViewport" aria-label="AI會議室三頁導覽">
     <div class="page-track" id="pageTrack" data-page="main">
       <section class="app-page page-settings sheet" id="sheet" data-page="settings" aria-hidden="true" role="region" aria-label="會議廳設定">
-        <header class="page-nav"><button class="text-btn" data-navigate="main" type="button" aria-label="返回主頁">‹ 返回主頁</button><h2>會議廳設定</h2><button class="text-btn accent" id="btnSave" type="button">儲存</button></header>
+        <header class="page-nav"><button class="text-btn" data-navigate="main" type="button" aria-label="返回主頁">← 回主頁</button><h2>會議廳設定</h2><button class="text-btn accent" id="btnSave" type="button">儲存</button></header>
         <div class="settings-tabs" role="tablist" aria-label="設定分類"><button class="settings-tab on" id="tabKeys" data-settings-tab="keys" type="button" role="tab">🔑 金鑰與通道設定</button><button class="settings-tab" id="tabRoles" data-settings-tab="roles" type="button" role="tab">🎭 專家角色與秘書設定</button></div>
         <div class="sheet-body">
           <section class="card" data-settings-panel="keys"><h3>運行模式 <span class="badge" id="modeBadge">免費</span></h3><div class="seg" id="modeSeg"><button data-mode="free" type="button">免費模式</button><button data-mode="paid" type="button">付費模式</button></div><p class="hint" id="modeHint"></p></section>
@@ -1412,14 +1414,14 @@ html, body {
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.0</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.1</small></section>
         </div>
       </section>
 
       <section class="app-page page-main" data-page="main" aria-label="AI會議室主頁">
         <header class="topbar">
           <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span></div></div>
-          <div class="top-actions"><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
+          <div class="top-actions"><button class="page-switch-btn" data-navigate="settings" type="button">⚙️ 設定</button><button class="page-switch-btn" data-navigate="projects" type="button">📁 專案</button><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
         </header>
         <div class="project-context" id="projectContext">未載入專案</div><div class="team-switcher"><span id="teamCurrentLabel">當前團隊</span><select id="teamSwitcher" aria-label="切換目前專家團隊"></select></div>
         <div class="expert-callbar-wrap">
@@ -1435,7 +1437,7 @@ html, body {
       </section>
 
       <section class="app-page page-projects project-modal" id="projectModal" data-page="projects" aria-hidden="true" role="region" aria-label="專案資料庫">
-        <header class="page-nav"><button class="text-btn" data-navigate="main" type="button" aria-label="返回主頁">‹ 返回主頁</button><h2>📁 專案資料庫</h2><span class="page-nav-spacer"></span></header>
+        <header class="page-nav"><button class="text-btn" data-navigate="main" type="button" aria-label="返回主頁">← 回主頁</button><h2>📁 專案資料庫</h2><span class="page-nav-spacer"></span></header>
         <div class="project-body"><div class="project-create"><input id="newProjectName" type="text" placeholder="新專案名稱，例如：記帳 App 設計" /><button class="btn-solid compact" id="btnCreateProject" type="button">建立專案</button></div><div id="projectList"></div><section class="history-section"><h3>📜 歷史會議紀錄</h3><div id="historyList"></div></section></div>
       </section>
     </div>
@@ -1464,8 +1466,8 @@ html, body {
   const LS_SESSION = 'sjt.session.v1';
   const LS_PROJECTS = 'sjt.projects.v1';
   const LS_HISTORY = 'sjt.history.v1';
-  // v3.2.0 | Major.Minor.Patch | Minor=Safari 水平滑動與 GPU 跟手修復
-  const APP_VERSION='3.2.0';
+  // v3.2.1 | Major.Minor.Patch | Minor=最簡化三頁滑動與備用導覽按鈕
+  const APP_VERSION='3.2.1';
   const HIGHEST_DISCIPLINE = '【最高紀律：嚴禁越權決策】你是專業的幕僚與資訊整理顧問，最終決策權 100% 歸屬於主持人（使用者）。\n1. 嚴禁擅自替主持人做決定、拍板定案，或自行啟動未經授權的新任務、新規格或改版。\n2. 你的核心職責是：蒐集並結構化整理主持人需要的資料、客觀分析 2～3 個可行方案的優缺點與風險（列出選項供比較），並精簡呈現關鍵數據。\n3. 每次發言的最後，必須停留在「整理完畢、等待主持人拍板」的狀態，用「【待主持人裁示】」列出你需要主持人決定的關鍵問題，將選擇權完整交還給主持人。';
   const LS_LAST_COMPLETED = 'lastCompletedRound';
   const LS_MODEL_CACHE = 'sjt.models.cache.v1';
@@ -1687,45 +1689,59 @@ html, body {
   let draft = null;
   function setPage(page) { const next = ['settings', 'main', 'projects'].includes(page) ? page : 'main'; rt.page = next; const track = $('#pageTrack'); if (track) track.dataset.page = next; $('#sheet')?.setAttribute('aria-hidden', next === 'settings' ? 'false' : 'true'); $('#projectModal')?.setAttribute('aria-hidden', next === 'projects' ? 'false' : 'true'); if (next === 'main') $('#input')?.blur(); }
   function bindPageSwipe() {
-    const viewport = $('#pageViewport'); const track = $('#pageTrack');
-    if (!viewport || !track || viewport.dataset.swipeBound === 'true') return;
-    viewport.dataset.swipeBound = 'true';
-    let startX = 0, startY = 0, tracking = false, lockedHorizontal = false;
+    const viewport = document.querySelector('#pageViewport');
+    const track = document.querySelector('#pageTrack');
+    if (!viewport || !track) return;
+
+    let startX = 0;
+    let startY = 0;
+    let currentDx = 0;
+    let dragging = false;
+
     const baseOffset = page => page === 'settings' ? 0 : page === 'projects' ? -66.666667 : -33.333333;
-    const isBlockedStart = target => !!target?.closest?.('textarea, input, select, .code-block, .expert-callbar, .team-tabs');
-    const clearGesture = () => { tracking = false; lockedHorizontal = false; track.style.transition = ''; track.style.transform = ''; };
-    const blockNextClick = () => viewport.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+
     viewport.addEventListener('touchstart', e => {
-      if (e.touches.length !== 1 || isBlockedStart(e.target)) { tracking = false; lockedHorizontal = false; return; }
       const touch = e.touches[0];
-      startX = touch.clientX; startY = touch.clientY; tracking = true; lockedHorizontal = false;
+      if (!touch || e.target.closest?.('INPUT, TEXTAREA, SELECT')) return;
+      startX = touch.clientX;
+      startY = touch.clientY;
+      currentDx = 0;
+      dragging = true;
     }, { passive: true });
+
     viewport.addEventListener('touchmove', e => {
-      if (!tracking || e.touches.length !== 1) return;
-      const touch = e.touches[0]; const dx = touch.clientX - startX; const dy = touch.clientY - startY;
-      if (!lockedHorizontal && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-        if (Math.abs(dy) > Math.abs(dx) * 1.15) { tracking = false; return; }
-        if (Math.abs(dx) >= Math.abs(dy)) { lockedHorizontal = true; track.style.transition = 'none'; }
+      if (!dragging || !e.touches[0]) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+        e.preventDefault();
+        currentDx = dx;
+        track.style.transition = 'none';
+        const width = viewport.clientWidth || window.innerWidth || 1;
+        const pct = Math.max(-66.666667, Math.min(0, baseOffset(rt.page) + (dx / width) * 33.333333));
+        track.style.transform = 'translateX(' + pct + '%)';
       }
-      if (!lockedHorizontal) return;
-      e.preventDefault();
-      const width = viewport.clientWidth || window.innerWidth || 1;
-      const pctDelta = (dx / width) * 33.333333;
-      const nextPct = Math.max(-66.666667, Math.min(0, baseOffset(rt.page) + pctDelta));
-      track.style.transform = 'translate3d(' + nextPct + '%, 0, 0)';
     }, { passive: false });
-    viewport.addEventListener('touchend', e => {
-      if (!tracking || !e.changedTouches.length) return;
-      const touch = e.changedTouches[0]; const dx = touch.clientX - startX;
-      const shouldSwitch = lockedHorizontal && Math.abs(dx) > 45;
-      const current = rt.page;
-      if (lockedHorizontal) blockNextClick();
-      clearGesture();
-      if (!shouldSwitch) return;
-      if (current === 'main') { if (dx < 0) openProjects(); else openSettings(); }
-      else setPage('main');
-    }, { passive: true });
-    viewport.addEventListener('touchcancel', () => { if (lockedHorizontal) blockNextClick(); clearGesture(); }, { passive: true });
+
+    const finish = () => {
+      if (!dragging) return;
+      dragging = false;
+      track.style.transition = '';
+      track.style.transform = '';
+      if (Math.abs(currentDx) > 50) {
+        if (rt.page === 'main') {
+          if (currentDx < 0) openProjects();
+          else openSettings();
+        } else {
+          setPage('main');
+        }
+      }
+      currentDx = 0;
+    };
+
+    viewport.addEventListener('touchend', finish, { passive: true });
+    viewport.addEventListener('touchcancel', finish, { passive: true });
   }
 
   function selectedProject() { return projects.find(p => p.id === activeProjectId) || null; }
