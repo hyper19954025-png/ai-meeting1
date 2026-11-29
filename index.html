@@ -1220,7 +1220,7 @@ html, body {
   padding-right: 12px;
 }
 
-/* v3.2.3 multi-domain teams and dynamic seats */
+/* v3.2.4 multi-domain teams and dynamic seats */
 .team-tabs {
   display: flex;
   gap: 7px;
@@ -1310,7 +1310,7 @@ html, body {
 }
 
 
-/* ---------- v3.2.3 resilience and iOS viewport fixes ---------- */
+/* ---------- v3.2.4 resilience and iOS viewport fixes ---------- */
 :root { --vh: 1vh; }
 html, body { background: var(--bg) !important; }
 input, textarea, select { font-size: 16px !important; }
@@ -1329,7 +1329,7 @@ input, textarea, select { font-size: 16px !important; }
 #pause-banner.show { transform: translate(-50%,0); }
 @media (max-width: 460px) { .offline-overlay { bottom: calc(36px + 8px); } }
 
-/* ---------- v3.2.3 project isolation ---------- */
+/* ---------- v3.2.4 project isolation ---------- */
 .project-transitioning { opacity: .08; transition: opacity .12s ease-out; pointer-events: none; }
 .project-clear-btn { margin-left: 4px; color: #ff8f9c !important; }
 .project-item.selected { border-color: rgba(124,108,255,.62); box-shadow: 0 0 0 1px rgba(124,108,255,.12); }
@@ -1341,7 +1341,7 @@ input, textarea, select { font-size: 16px !important; }
 
 .section-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
 
-/* ---------- v3.2.3 emergency scroll/composer recovery ---------- */
+/* ---------- v3.2.4 emergency scroll/composer recovery ---------- */
 html, body {
   position: static;
   overflow: visible;
@@ -1385,10 +1385,10 @@ html, body {
   overscroll-behavior-x: contain;
   overscroll-behavior-y: none;
 }
-/* v3.2.3 model selectors and per-channel sync */
+/* v3.2.4 model selectors and per-channel sync */
 .provider-sync-row{display:flex;align-items:center;gap:7px}.provider-sync-row select{min-width:0;flex:1}.model-select-wrap{display:flex;flex-direction:column;gap:6px}.model-select-wrap select,.custom-model-input{width:100%;font-size:16px!important}.custom-model-input[hidden]{display:none}.member-editor .mini-btn{flex:none;padding:6px 8px;font-size:11px;white-space:nowrap}
 
-/* v3.2.3 compact team and expert controls */
+/* v3.2.4 compact team and expert controls */
 .team-switcher{position:relative;display:flex;align-items:center;margin:3px 0 5px}
 .team-current-button{width:100%;text-align:left;border:1px solid var(--line-soft);border-radius:10px;padding:8px 11px;background:rgba(124,108,255,.10);color:var(--txt);font-weight:750;font-size:13px;min-height:36px}
 .team-switcher #teamSwitcher{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
@@ -1399,6 +1399,17 @@ html, body {
 .expert-attendance-modal{display:none;position:fixed;inset:0;z-index:9995}.expert-attendance-modal.open{display:block}.attendance-scrim{position:absolute;inset:0;background:#0008}.expert-attendance-panel{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 70px);max-height:calc(100dvh - 100px);overflow:auto;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-panel);box-shadow:0 20px 60px #000b;padding:12px}.attendance-panel-head,.attendance-panel-foot,.attendance-row{display:flex;align-items:center;gap:8px}.attendance-panel-head{justify-content:space-between;margin-bottom:8px}.attendance-list{display:grid;gap:5px}.attendance-row{padding:7px;border-radius:10px;background:rgba(255,255,255,.04)}.attendance-row.silent{opacity:.62}.attendance-toggle{display:flex;align-items:center;gap:7px;flex:1;min-width:0;border:0;background:none;color:var(--txt);text-align:left}.attendance-toggle small{margin-left:auto;color:var(--txt-faint)}.attendance-tier,.attendance-private{border:1px solid var(--line-soft);border-radius:7px;background:transparent;color:var(--txt);padding:5px 7px;font-size:11px}.attendance-tier.high{color:#ffc36c;border-color:#996b28}.attendance-panel-foot{justify-content:space-between;margin-top:10px}.msg-time{color:var(--txt-faint);font-size:10px;margin-left:6px;font-weight:500}.page-main .chat{padding-bottom:calc(var(--composer-space, 126px) + var(--safe-b));overscroll-behavior-x:none}.page-main .composer{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:16;padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px));}
 
 .model-legend{margin:-3px 0 8px;color:var(--txt-faint);font-size:11px;letter-spacing:.2px}
+
+/* v3.2.4 final compact controls and solid overlays */
+#app,.page-viewport,.app-page{height:100dvh;max-height:100dvh}
+.page-switch-btn.icon-only{width:34px;height:32px;min-width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:17px;border-radius:9px}
+.page-main .project-context{font-size:16px;font-weight:600;padding:5px 14px 7px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-main .expert-callbar-wrap{margin:0;padding:4px 0 5px;overflow:visible}
+.compact-controls{gap:6px;padding:0 12px;overflow:visible;min-height:38px}
+.compact-controls .team-switcher{flex:1 1 0;min-width:0;margin:0}.compact-controls .team-current-button{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 8px;font-size:11px}.compact-controls .assistant-call{flex:0 0 auto}.compact-controls .attendance-button{flex:0 1 auto;min-width:84px;max-width:118px;overflow:hidden;text-overflow:ellipsis}.compact-controls .quick-role-btn{flex:0 0 auto;white-space:nowrap}
+.team-picker-panel{z-index:9999!important;background:#161626!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:0 14px 35px rgba(0,0,0,.78)!important}
+.expert-attendance-modal{z-index:9999!important}.expert-attendance-panel{background:#161626!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:0 20px 60px rgba(0,0,0,.85)!important}
+.page-main .composer{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 
 </style>
 </head>
@@ -1426,17 +1437,16 @@ html, body {
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.3</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.4</small></section>
         </div>
       </section>
 
       <section class="app-page page-main" data-page="main" aria-label="AI會議室主頁">
         <header class="topbar">
           <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span></div></div>
-          <div class="top-actions"><button class="page-switch-btn" data-navigate="settings" type="button">⚙️ 設定</button><button class="page-switch-btn" data-navigate="projects" type="button">📁 專案</button><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
+          <div class="top-actions"><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><button class="page-switch-btn icon-only" data-navigate="projects" type="button" aria-label="開啟專案" title="專案">📁</button><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
         </header>
-        <div class="project-context" id="projectContext">未載入專案</div><div class="team-switcher"><button type="button" class="team-current-button" id="teamCurrentButton">尚未建立團隊</button><select id="teamSwitcher" aria-label="切換目前專家團隊" tabindex="-1"></select><div class="team-picker-panel" id="teamPickerPanel"></div></div>
-        <div class="expert-callbar-wrap"><div class="expert-callbar compact-controls" id="expertCallbar"><button class="assistant-call" type="button" data-open-assistant="true">💡 助理</button><button class="attendance-button" id="btnExpertAttendance" type="button">👥 專家點名（0/0）</button><span class="speaking-status" id="speakingStatus" hidden></span><button class="quick-role-btn" id="btnQuickEdit" type="button">✏️ 編輯角色</button></div></div>
+        <div class="project-context" id="projectContext">未載入專案</div><div class="expert-callbar-wrap"><div class="expert-callbar compact-controls" id="expertCallbar"><div class="team-switcher"><button type="button" class="team-current-button" id="teamCurrentButton">尚未建立團隊</button><select id="teamSwitcher" aria-label="切換目前專家團隊" tabindex="-1"></select><div class="team-picker-panel" id="teamPickerPanel"></div></div><button class="assistant-call" type="button" data-open-assistant="true">💡 助理</button><button class="attendance-button" id="btnExpertAttendance" type="button">👥 專家（0/0）</button><span class="speaking-status" id="speakingStatus" hidden></span><button class="quick-role-btn" id="btnQuickEdit" type="button" aria-label="編輯角色">✏️ 編輯</button></div></div>
         <div class="seats" id="seatStrip" aria-hidden="true" style="display:none"></div>
         <main id="chat" class="chat" aria-live="polite"></main>
         <button class="jump-latest" id="btnJumpLatest" type="button">⬇️ 回最新發言</button><div class="composer"><div class="composer-resize-handle" id="composerResizeHandle" role="separator" aria-label="拖曳調整輸入區高度" tabindex="0"><span></span><button type="button" id="btnResetComposerHeight" aria-label="恢復輸入區預設高度">↺</button></div>
@@ -1475,8 +1485,8 @@ html, body {
   const LS_SESSION = 'sjt.session.v1';
   const LS_PROJECTS = 'sjt.projects.v1';
   const LS_HISTORY = 'sjt.history.v1';
-  // v3.2.3 | Major.Minor.Patch | Minor=極簡主頁、點名面板、狀態同步與時間戳
-  const APP_VERSION='3.2.3';
+  // v3.2.4 | Major.Minor.Patch | Minor=極簡主頁、點名面板、狀態同步與時間戳
+  const APP_VERSION='3.2.4';
   const HIGHEST_DISCIPLINE = '【最高紀律：嚴禁越權決策】你是專業的幕僚與資訊整理顧問，最終決策權 100% 歸屬於主持人（使用者）。\n1. 嚴禁擅自替主持人做決定、拍板定案，或自行啟動未經授權的新任務、新規格或改版。\n2. 你的核心職責是：蒐集並結構化整理主持人需要的資料、客觀分析 2～3 個可行方案的優缺點與風險（列出選項供比較），並精簡呈現關鍵數據。\n3. 每次發言的最後，必須停留在「整理完畢、等待主持人拍板」的狀態，用「【待主持人裁示】」列出你需要主持人決定的關鍵問題，將選擇權完整交還給主持人。';
   const LS_LAST_COMPLETED = 'lastCompletedRound';
   const LS_MODEL_CACHE = 'sjt.models.cache.v1';
@@ -1794,7 +1804,7 @@ html, body {
     const count = settings.members.length;
     const attending = selectedAttendees().length;
     const countButton = $('#btnExpertAttendance');
-    if (countButton) countButton.textContent = `👥 專家點名（${attending}/${count}）`;
+    if (countButton) countButton.textContent = `👥 專家（${attending}/${count}）`;
     const panel = $('#expertAttendancePanel');
     if (!panel) return;
     panel.innerHTML = `<div class="attendance-panel-head"><strong>本回合專家點名</strong><button type="button" class="text-btn" data-close-attendance>關閉</button></div><div class="attendance-list">${settings.members.map(m => { const sel = rt.selection[m.id]; const tier = sel.tier === 'high' ? 'high' : 'low'; return `<div class="attendance-row ${sel.attend ? 'attending' : 'silent'}"><button type="button" class="attendance-toggle" data-toggle-attend="${esc(m.id)}"><span class="expert-avatar">${esc(m.avatar)}</span><span>${esc(m.name)}</span><small>${sel.attend ? '出席' : '旁聽'}</small></button><button type="button" class="attendance-tier ${tier === 'high' ? 'high' : ''}" data-toggle-tier="${esc(m.id)}" ${sel.attend ? '' : 'disabled'}>${tier === 'high' ? '🔥 高階' : '◇ 日常'}</button><button type="button" class="attendance-private" data-private-member="${esc(m.id)}">💬</button></div>`; }).join('')}</div><div class="attendance-panel-foot"><button type="button" class="quick-role-btn" id="btnPanelQuickEdit">✏️ 編輯角色</button><button type="button" class="all-high" id="btnAllHigh">🔥<span>全體高階</span></button></div>`;
