@@ -1008,12 +1008,12 @@ html, body { width: 100%; height: 100%; min-height: 100%; margin: 0; padding: 0;
 
 /* ---------- v1.8 iPhone standalone fixed viewport ---------- */
 html, body {
-  position: fixed;
-  inset: 0;
+  position: static;
+  inset: auto;
   width: 100%;
   height: 100%;
   min-height: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 #app {
@@ -1024,7 +1024,7 @@ html, body {
   min-height: 100%;
   max-width: none;
   margin: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .page-viewport {
@@ -1040,15 +1040,6 @@ html, body {
   background: rgba(9, 11, 16, 0.98);
 }
 
-@media (display-mode: standalone) {
-  html, body, #app {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-  }
-}
 
 
 /* ---------- v1.9 backup, history and live preview ---------- */
@@ -1347,6 +1338,50 @@ input, textarea, select { font-size: 16px !important; }
 @media (max-width: 600px) { .project-item-head > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; } .project-clear-btn { order: 3; } }
 
 .section-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+
+/* ---------- v3.1.6 emergency scroll/composer recovery ---------- */
+html, body {
+  position: static;
+  overflow: visible;
+  overscroll-behavior-y: auto;
+}
+#app {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: visible;
+}
+.page-main {
+  position: relative;
+  overflow: visible;
+  min-height: 0;
+}
+.page-main .chat {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--composer-space, 126px) + var(--safe-b));
+}
+.page-main .composer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-height: 70dvh;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  overflow: visible;
+}
+.expert-callbar,
+.team-tabs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: none;
+}
 
 </style>
 </head>
@@ -1845,7 +1880,7 @@ ${a.text}
 
   /* ---------- Resizable composer ---------- */
   function composerHeightBounds() { return { min: 36, max: Math.max(36, Math.round(window.innerHeight * .6)) }; }
-  function applyComposerHeight(value, persist = false) { const bounds = composerHeightBounds(); const height = clamp(Math.round(Number(value) || 36), bounds.min, bounds.max); settings.composerHeight = height; const composer = $('.composer'); if (composer) composer.style.setProperty('--composer-input-height', `${height}px`); if (persist) saveSettings(); }
+  function applyComposerHeight(value, persist = false) { const bounds = composerHeightBounds(); const height = clamp(Math.round(Number(value) || 36), bounds.min, bounds.max); settings.composerHeight = height; const composer = $('.composer'); if (composer) composer.style.setProperty('--composer-input-height', `${height}px`); const main = $('.page-main'); if (main) main.style.setProperty('--composer-space', `${height + 112}px`); if (persist) saveSettings(); }
   function resetComposerHeight() { applyComposerHeight(36, true); const handle = $('#composerResizeHandle'); if (handle) handle.focus({ preventScroll: true }); }
   function bindComposerResize() {
     const handle = $('#composerResizeHandle');
