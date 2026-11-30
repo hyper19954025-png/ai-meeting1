@@ -1220,7 +1220,7 @@ html, body {
   padding-right: 12px;
 }
 
-/* v3.2.5 multi-domain teams and dynamic seats */
+/* v3.2.6 multi-domain teams and dynamic seats */
 .team-tabs {
   display: flex;
   gap: 7px;
@@ -1310,7 +1310,7 @@ html, body {
 }
 
 
-/* ---------- v3.2.5 resilience and iOS viewport fixes ---------- */
+/* ---------- v3.2.6 resilience and iOS viewport fixes ---------- */
 :root { --vh: 1vh; }
 html, body { background: var(--bg) !important; }
 input, textarea, select { font-size: 16px !important; }
@@ -1329,7 +1329,7 @@ input, textarea, select { font-size: 16px !important; }
 #pause-banner.show { transform: translate(-50%,0); }
 @media (max-width: 460px) { .offline-overlay { bottom: calc(36px + 8px); } }
 
-/* ---------- v3.2.5 project isolation ---------- */
+/* ---------- v3.2.6 project isolation ---------- */
 .project-transitioning { opacity: .08; transition: opacity .12s ease-out; pointer-events: none; }
 .project-clear-btn { margin-left: 4px; color: #ff8f9c !important; }
 .project-item.selected { border-color: rgba(124,108,255,.62); box-shadow: 0 0 0 1px rgba(124,108,255,.12); }
@@ -1341,7 +1341,7 @@ input, textarea, select { font-size: 16px !important; }
 
 .section-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
 
-/* ---------- v3.2.5 emergency scroll/composer recovery ---------- */
+/* ---------- v3.2.6 emergency scroll/composer recovery ---------- */
 html, body {
   position: static;
   overflow: visible;
@@ -1385,10 +1385,10 @@ html, body {
   overscroll-behavior-x: contain;
   overscroll-behavior-y: none;
 }
-/* v3.2.5 model selectors and per-channel sync */
+/* v3.2.6 model selectors and per-channel sync */
 .provider-sync-row{display:flex;align-items:center;gap:7px}.provider-sync-row select{min-width:0;flex:1}.model-select-wrap{display:flex;flex-direction:column;gap:6px}.model-select-wrap select,.custom-model-input{width:100%;font-size:16px!important}.custom-model-input[hidden]{display:none}.member-editor .mini-btn{flex:none;padding:6px 8px;font-size:11px;white-space:nowrap}
 
-/* v3.2.5 compact team and expert controls */
+/* v3.2.6 compact team and expert controls */
 .team-switcher{position:relative;display:flex;align-items:center;margin:3px 0 5px}
 .team-current-button{width:100%;text-align:left;border:1px solid var(--line-soft);border-radius:10px;padding:8px 11px;background:rgba(124,108,255,.10);color:var(--txt);font-weight:750;font-size:13px;min-height:36px}
 .team-switcher #teamSwitcher{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
@@ -1400,7 +1400,7 @@ html, body {
 
 .model-legend{margin:-3px 0 8px;color:var(--txt-faint);font-size:11px;letter-spacing:.2px}
 
-/* v3.2.5 final compact controls and solid overlays */
+/* v3.2.6 final compact controls and solid overlays */
 #app,.page-viewport,.app-page{height:100dvh;max-height:100dvh}
 .page-switch-btn.icon-only{width:34px;height:32px;min-width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:17px;border-radius:9px}
 .page-main .project-context{font-size:16px;font-weight:600;padding:5px 14px 7px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1410,7 +1410,7 @@ html, body {
 .team-picker-panel{z-index:9999!important;background:#161626!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:0 14px 35px rgba(0,0,0,.78)!important}
 .expert-attendance-modal{z-index:9999!important}.expert-attendance-panel{background:#161626!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:0 20px 60px rgba(0,0,0,.85)!important}
 .page-main .composer{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
-/* v3.2.5 iOS and compact interaction fixes */
+/* v3.2.6 iOS and compact interaction fixes */
 html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .project-switch-row{display:flex;align-items:center;gap:6px;padding:4px 12px 5px;background:rgba(13,16,23,.72);border-bottom:1px solid var(--line-soft);position:relative;z-index:20}
 .project-switch-row .team-switcher{flex:1 1 0;min-width:0;margin:0}.project-switch-row .team-current-button,.project-current-button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;padding:7px 8px}.project-current-button{flex:1 1 0;text-align:left;border:1px solid var(--line-soft);border-radius:10px;background:rgba(255,255,255,.045);color:var(--txt);font-weight:800;min-height:34px}
@@ -1418,6 +1418,20 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .toolbar{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;white-space:nowrap;flex-wrap:nowrap}.toolbar .tbtn{flex:0 0 auto}
 .order-buttons{display:flex;gap:2px;flex:0 0 auto}.order-buttons button{width:25px;height:25px;padding:0;border:1px solid var(--line-soft);border-radius:6px;background:rgba(255,255,255,.04);color:var(--txt);font-size:11px}.order-buttons button:disabled{opacity:.25}
 .page-main .composer{bottom:0!important}
+
+/* v3.2.6 final interaction and iOS flex layout */
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;height:100dvh;max-height:100dvh}
+.page-viewport{flex:1 1 auto;min-height:0;width:100%;height:auto;overflow:hidden}
+.page-track{height:100%;min-height:0}
+.page-main{display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden}
+.page-main .topbar,.page-main .project-context,.page-main .expert-callbar-wrap{flex:0 0 auto}
+.page-main .chat{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.page-main .composer{position:static!important;flex:0 0 auto;width:100%;max-height:70dvh;overflow:visible;bottom:auto!important;left:auto;right:auto}
+.toolbar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;overflow:hidden;white-space:normal;touch-action:auto;padding-left:0;padding-right:0}
+.toolbar .tbtn{width:100%;min-width:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;flex:initial}
+.expert-attendance-modal.open{display:flex!important;visibility:visible!important;opacity:1!important;z-index:99999!important;position:fixed!important;inset:0!important;background:rgba(0,0,0,.72)!important}
+.expert-attendance-modal.open .expert-attendance-panel{z-index:100000!important;background:#161626!important;visibility:visible!important;opacity:1!important}
+#btn-experts-panel{pointer-events:auto!important;position:relative;z-index:50;touch-action:manipulation}
 
 </style>
 </head>
@@ -1445,7 +1459,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.5</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.6</small></section>
         </div>
       </section>
 
@@ -1454,7 +1468,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
           <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span></div></div>
           <div class="top-actions"><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
         </header>
-        <div class="project-context project-switch-row" id="projectContext"><div class="team-switcher"><button type="button" class="team-current-button" id="teamCurrentButton">尚未建立團隊</button><select id="teamSwitcher" aria-label="切換目前專家團隊" tabindex="-1"></select><div class="team-picker-panel" id="teamPickerPanel"></div></div><button type="button" class="project-current-button" id="projectCurrentButton" data-navigate="projects" aria-label="開啟專案資料庫">📁 未載入專案⌄</button></div><div class="expert-callbar-wrap"><div class="expert-callbar compact-controls" id="expertCallbar"><button class="assistant-call" type="button" data-open-assistant="true">💡 助理</button><button class="attendance-button" id="btnExpertAttendance" type="button">👥 專家（0/0）</button><span class="speaking-status" id="speakingStatus" hidden></span><button class="quick-role-btn" id="btnQuickEdit" type="button" aria-label="編輯角色">✏️ 編輯</button></div></div>
+        <div class="project-context project-switch-row" id="projectContext"><div class="team-switcher"><button type="button" class="team-current-button" id="teamCurrentButton">尚未建立團隊</button><select id="teamSwitcher" aria-label="切換目前專家團隊" tabindex="-1"></select><div class="team-picker-panel" id="teamPickerPanel"></div></div><button type="button" class="project-current-button" id="projectCurrentButton" data-navigate="projects" aria-label="開啟專案資料庫">📁 未載入專案⌄</button></div><div class="expert-callbar-wrap"><div class="expert-callbar compact-controls" id="expertCallbar"><button class="assistant-call" type="button" data-open-assistant="true">💡 助理</button><button class="attendance-button" id="btn-experts-panel" data-action="toggle-experts" type="button">👥 專家（0/0）</button><span class="speaking-status" id="speakingStatus" hidden></span><button class="quick-role-btn" id="btnQuickEdit" type="button" aria-label="編輯角色">✏️ 編輯</button></div></div>
         <div class="seats" id="seatStrip" aria-hidden="true" style="display:none"></div>
         <main id="chat" class="chat" aria-live="polite"></main>
         <button class="jump-latest" id="btnJumpLatest" type="button">⬇️ 回最新發言</button><div class="composer"><div class="composer-resize-handle" id="composerResizeHandle" role="separator" aria-label="拖曳調整輸入區高度" tabindex="0"><span></span><button type="button" id="btnResetComposerHeight" aria-label="恢復輸入區預設高度">↺</button></div>
@@ -1493,8 +1507,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   const LS_SESSION = 'sjt.session.v1';
   const LS_PROJECTS = 'sjt.projects.v1';
   const LS_HISTORY = 'sjt.history.v1';
-  // v3.2.5 | Major.Minor.Patch | Minor=鍵盤視窗、專家排序、專案列與秘書自動保存
-  const APP_VERSION='3.2.5';
+  // v3.2.6 | Major.Minor.Patch | Minor=專家委派、快捷列四等分與鍵盤 flex 版面
+  const APP_VERSION='3.2.6';
   const HIGHEST_DISCIPLINE = '【最高紀律：嚴禁越權決策】你是專業的幕僚與資訊整理顧問，最終決策權 100% 歸屬於主持人（使用者）。\n1. 嚴禁擅自替主持人做決定、拍板定案，或自行啟動未經授權的新任務、新規格或改版。\n2. 你的核心職責是：蒐集並結構化整理主持人需要的資料、客觀分析 2～3 個可行方案的優缺點與風險（列出選項供比較），並精簡呈現關鍵數據。\n3. 每次發言的最後，必須停留在「整理完畢、等待主持人拍板」的狀態，用「【待主持人裁示】」列出你需要主持人決定的關鍵問題，將選擇權完整交還給主持人。';
   const LS_LAST_COMPLETED = 'lastCompletedRound';
   const LS_MODEL_CACHE = 'sjt.models.cache.v1';
@@ -1817,6 +1831,8 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     if (!panel) return;
     panel.innerHTML = `<div class="attendance-panel-head"><strong>本回合專家點名</strong><button type="button" class="text-btn" data-close-attendance>關閉</button></div><div class="attendance-list">${settings.members.map((m, i) => { const sel = rt.selection[m.id]; const tier = sel.tier === 'high' ? 'high' : 'low'; return `<div class="attendance-row ${sel.attend ? 'attending' : 'silent'}"><button type="button" class="attendance-toggle" data-toggle-attend="${esc(m.id)}"><span class="expert-avatar">${esc(m.avatar)}</span><span>${esc(m.name)}</span><small>${sel.attend ? '出席' : '旁聽'}</small></button><span class="order-buttons"><button type="button" data-move-member="${esc(m.id)}" data-direction="up" ${i === 0 ? 'disabled' : ''} aria-label="${esc(m.name)} 上移">▲</button><button type="button" data-move-member="${esc(m.id)}" data-direction="down" ${i === settings.members.length - 1 ? 'disabled' : ''} aria-label="${esc(m.name)} 下移">▼</button></span><button type="button" class="attendance-tier ${tier === 'high' ? 'high' : ''}" data-toggle-tier="${esc(m.id)}" ${sel.attend ? '' : 'disabled'}>${tier === 'high' ? '🔥 高階' : '◇ 日常'}</button><button type="button" class="attendance-private" data-private-member="${esc(m.id)}">💬</button></div>`; }).join('')}</div><div class="attendance-panel-foot"><button type="button" class="quick-role-btn" id="btnPanelQuickEdit">✏️ 編輯角色</button><button type="button" class="all-high" id="btnAllHigh">🔥<span>全體高階</span></button></div>`;
   }
+  function setExpertsPanel(open) { const modal = $('#expertAttendanceModal'); if (!modal) return; rt.attendanceOpen = !!open; modal.classList.toggle('open', !!open); modal.setAttribute('aria-hidden', open ? 'false' : 'true'); if (open) { modal.style.setProperty('display', 'flex', 'important'); modal.style.setProperty('visibility', 'visible', 'important'); modal.style.setProperty('opacity', '1', 'important'); } else { modal.style.removeProperty('display'); modal.style.removeProperty('visibility'); modal.style.removeProperty('opacity'); } }
+  function toggleExpertsPanel() { setExpertsPanel(!rt.attendanceOpen); }
   function syncSpeakingUI() { const b = $('#btnExpertAttendance'); const speaking = rt.speaking; if (b) b.classList.toggle('speaking', !!speaking); const capsule = $('#speakingStatus'); if (capsule) { capsule.textContent = speaking ? `💬 ${speaking.name} 發言中…` : ''; capsule.hidden = !speaking; } }
 
   function displayProvider(m) { if (m.provider.startsWith('channel:')) return channelName(m.provider); return providerLabel(m.provider); }
@@ -1964,43 +1980,30 @@ ${a.text}
     const input = $('#input'); if (input) { input.value = state.draft; input.dispatchEvent(new Event('input')); }
     renderChat(); const chat = $('#chat'); if (chat) chat.scrollTop = Number(cp.scrollTop) || 0; return true;
   }
-  function syncAppViewportHeight() { const vv = window.visualViewport; const height = Math.max(1, Math.round(vv?.height || window.innerHeight || document.documentElement.clientHeight || 1)); const keyboardOpen = !!vv && vv.height < window.innerHeight - 100; document.documentElement.style.setProperty('--app-viewport-height', `${height}px`); document.documentElement.style.setProperty('--keyboard-offset', keyboardOpen ? `${Math.max(0, window.innerHeight - vv.height - (vv.offsetTop || 0))}px` : '0px'); const app = $('#app'); if (app) { app.style.height = keyboardOpen ? `${height}px` : '100dvh'; app.style.maxHeight = keyboardOpen ? `${height}px` : '100dvh'; } const composer = $('.composer'); if (composer) composer.style.bottom = '0px'; }
-  function resetViewportAfterKeyboard() {
-    const root = document.documentElement;
-    const body = document.body;
+  function syncAppViewportHeight() {
+    const vv = window.visualViewport;
+    const height = Math.max(1, Math.round(vv?.height || window.innerHeight || document.documentElement.clientHeight || 1));
+    document.documentElement.style.setProperty('--app-viewport-height', `${height}px`);
+    document.documentElement.style.setProperty('--keyboard-offset', '0px');
     const app = $('#app');
-    window.scrollTo(0, 0);
-    root.scrollTop = 0;
-    body.scrollTop = 0;
-    root.style.height = '100%';
-    body.style.height = '100%';
-    if (app) { app.style.height = '100dvh'; app.style.maxHeight = '100dvh'; }
-    syncAppViewportHeight();
-    requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
-      body.scrollTop = 0;
-      if (app) { app.style.height = '100dvh'; app.style.maxHeight = '100dvh'; }
-      syncAppViewportHeight();
-    });
+    if (app) { app.style.position = 'fixed'; app.style.top = '0'; app.style.left = '0'; app.style.right = '0'; app.style.bottom = 'auto'; app.style.overflow = 'hidden'; app.style.height = `${height}px`; app.style.maxHeight = `${height}px`; }
+    if (vv && vv.height < window.innerHeight - 100) window.scrollTo(0, 0);
   }
+  function resetViewportAfterKeyboard() { syncAppViewportHeight(); window.scrollTo(0, 0); }
   function bindKeyboardViewportRecovery() {
-    syncAppViewportHeight();
-    window.addEventListener('resize', syncAppViewportHeight, { passive: true });
-    window.addEventListener('orientationchange', () => setTimeout(syncAppViewportHeight, 120), { passive: true });
-    const fields = $$('textarea, input');
-    fields.forEach(field => field.addEventListener('blur', () => setTimeout(resetViewportAfterKeyboard, 120), { passive: true }));
+    const calibrate = () => { syncAppViewportHeight(); window.scrollTo(0, 0); };
+    calibrate();
+    window.addEventListener('resize', calibrate, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(calibrate, 120), { passive: true });
+    $$('textarea, input').forEach(field => {
+      field.addEventListener('focus', () => [0, 50, 150, 300].forEach(delay => setTimeout(calibrate, delay)), { passive: true });
+      field.addEventListener('blur', () => [50, 150, 300].forEach(delay => setTimeout(calibrate, delay)), { passive: true });
+    });
     if (window.visualViewport) {
-      let lastHeight = window.visualViewport.height;
-      window.visualViewport.addEventListener('resize', () => {
-        const currentHeight = window.visualViewport.height;
-        syncAppViewportHeight();
-        const keyboardClosed = currentHeight >= window.innerHeight - 80 || currentHeight > lastHeight;
-        lastHeight = currentHeight;
-        if (keyboardClosed) setTimeout(resetViewportAfterKeyboard, 80);
-      }, { passive: true });
+      window.visualViewport.addEventListener('resize', calibrate, { passive: true });
+      window.visualViewport.addEventListener('scroll', calibrate, { passive: true });
     }
   }
-
   /* ---------- Resizable composer ---------- */
   function composerHeightBounds() { return { min: 36, max: Math.max(36, Math.round(window.innerHeight * .6)) }; }
   function applyComposerHeight(value, persist = false) { const bounds = composerHeightBounds(); const height = clamp(Math.round(Number(value) || 36), bounds.min, bounds.max); settings.composerHeight = height; const composer = $('.composer'); if (composer) composer.style.setProperty('--composer-input-height', `${height}px`); const main = $('.page-main'); if (main) main.style.setProperty('--composer-space', `${height + 112}px`); if (persist) saveSettings(); }
@@ -2037,10 +2040,11 @@ ${a.text}
   /* ---------- Binding ---------- */
   function bind() {
     const bindClick = (id, handler) => { const el = $(id); if (el) el.onclick = handler; };
+    document.addEventListener('click', e => { const target = e.target.closest?.('[data-action="toggle-experts"]'); if (!target || e.__expertsHandled) return; e.preventDefault(); e.stopPropagation(); toggleExpertsPanel(); });
     $('#teamCurrentButton')?.addEventListener('click', () => { rt.teamPickerOpen = !rt.teamPickerOpen; $('#teamPickerPanel')?.classList.toggle('open', rt.teamPickerOpen); });
     $('#teamPickerPanel')?.addEventListener('click', e => { const id = e.target.closest('[data-select-team-main]')?.dataset.selectTeamMain; if (id) { rt.teamPickerOpen = false; $('#teamPickerPanel')?.classList.remove('open'); switchTeam(id, true); } });
-    $('#btnExpertAttendance')?.addEventListener('click', () => { rt.attendanceOpen = true; $('#expertAttendanceModal')?.classList.add('open'); });
-    $('#expertAttendanceModal')?.addEventListener('click', e => { if (e.target.matches('[data-close-attendance], .attendance-scrim')) { rt.attendanceOpen = false; e.currentTarget.classList.remove('open'); return; } const attendId = e.target.closest('[data-toggle-attend]')?.dataset.toggleAttend; const tierId = e.target.closest('[data-toggle-tier]')?.dataset.toggleTier; const privateId = e.target.closest('[data-private-member]')?.dataset.privateMember; const moveButton = e.target.closest('[data-move-member]'); if (moveButton) { const id = moveButton.dataset.moveMember; const from = settings.members.findIndex(m => m.id === id); const to = from + (moveButton.dataset.direction === 'up' ? -1 : 1); if (from >= 0 && to >= 0 && to < settings.members.length) { [settings.members[from], settings.members[to]] = [settings.members[to], settings.members[from]]; if (rt.busy) { const currentRound = rt.queue[rt.qi]?.round || state.round; const future = queueFor(settings.rounds, selectedAttendees()).filter(t => t.round > currentRound); rt.queue = rt.queue.slice(0, rt.qi + 1).concat(future); } saveSettings(); saveCurrentProject(); renderExpertControls(); toast('已更新專家發言順序，下一輪套用'); } return; } if (privateId) return openPrivateChat('member', privateId); if (attendId) { const selected = rt.selection[attendId]; if (selected.attend && selectedAttendees().length <= 1) return toast('至少需要一位出席專家'); selected.attend = !selected.attend; renderExpertControls(); } if (tierId && rt.selection[tierId]?.attend) { rt.selection[tierId].tier = rt.selection[tierId].tier === 'high' ? 'low' : 'high'; renderExpertControls(); } if (e.target.closest('#btnAllHigh')) { selectedAttendees().forEach(m => { rt.selection[m.id].tier = 'high'; }); renderExpertControls(); } if (e.target.closest('#btnPanelQuickEdit')) { $('#expertAttendanceModal')?.classList.remove('open'); openSettings('roles'); } });
+    const expertsButton = $('#btn-experts-panel'); if (expertsButton) expertsButton.onclick = e => { e.preventDefault(); e.stopPropagation(); e.__expertsHandled = true; toggleExpertsPanel(); };
+    $('#expertAttendanceModal')?.addEventListener('click', e => { if (e.target.matches('[data-close-attendance], .attendance-scrim')) { setExpertsPanel(false); return; } const attendId = e.target.closest('[data-toggle-attend]')?.dataset.toggleAttend; const tierId = e.target.closest('[data-toggle-tier]')?.dataset.toggleTier; const privateId = e.target.closest('[data-private-member]')?.dataset.privateMember; const moveButton = e.target.closest('[data-move-member]'); if (moveButton) { const id = moveButton.dataset.moveMember; const from = settings.members.findIndex(m => m.id === id); const to = from + (moveButton.dataset.direction === 'up' ? -1 : 1); if (from >= 0 && to >= 0 && to < settings.members.length) { [settings.members[from], settings.members[to]] = [settings.members[to], settings.members[from]]; if (rt.busy) { const currentRound = rt.queue[rt.qi]?.round || state.round; const future = queueFor(settings.rounds, selectedAttendees()).filter(t => t.round > currentRound); rt.queue = rt.queue.slice(0, rt.qi + 1).concat(future); } saveSettings(); saveCurrentProject(); renderExpertControls(); toast('已更新專家發言順序，下一輪套用'); } return; } if (privateId) return openPrivateChat('member', privateId); if (attendId) { const selected = rt.selection[attendId]; if (selected.attend && selectedAttendees().length <= 1) return toast('至少需要一位出席專家'); selected.attend = !selected.attend; renderExpertControls(); } if (tierId && rt.selection[tierId]?.attend) { rt.selection[tierId].tier = rt.selection[tierId].tier === 'high' ? 'low' : 'high'; renderExpertControls(); } if (e.target.closest('#btnAllHigh')) { selectedAttendees().forEach(m => { rt.selection[m.id].tier = 'high'; }); renderExpertControls(); } if (e.target.closest('#btnPanelQuickEdit')) { setExpertsPanel(false); openSettings('roles'); } });
     $('#expertCallbar').onclick = e => { if (e.target.closest('[data-open-assistant]')) { openPrivateChat('assistant', 'assistant'); return; } const privateId = e.target.closest('[data-private-member]')?.dataset.privateMember; if (privateId) { openPrivateChat('member', privateId); return; } const attendId = e.target.closest('[data-toggle-attend]')?.dataset.toggleAttend; const tierId = e.target.closest('[data-toggle-tier]')?.dataset.toggleTier; if (attendId) { ensureSelection(); const selected = rt.selection[attendId]; const currently = selected.attend; if (currently && selectedAttendees().length <= 1) { toast('至少需要一位出席專家'); return; } selected.attend = !currently; renderExpertControls(); return; } if (tierId) { ensureSelection(); const selected = rt.selection[tierId]; if (selected.attend) { selected.tier = selected.tier === 'high' ? 'low' : 'high'; renderExpertControls(); } return; } if (e.target.closest('#btnAllHigh')) { ensureSelection(); selectedAttendees().forEach(m => { rt.selection[m.id].tier = 'high'; }); renderExpertControls(); toast('已將目前出席專家切換為 🔥'); } };
     $$('[data-navigate]').forEach(e => e.onclick = () => setPage(e.dataset.navigate)); $$('[data-settings-tab]').forEach(e => e.onclick = () => setSettingsTab(e.dataset.settingsTab)); $('#btnQuickEdit').onclick = () => openSettings('roles'); $('#btnCreateProject').onclick = createProject; $('#btnDoc').onclick = generateDoc; $('#btnMergeProject').onclick = mergeDocToProject; $('#btnSecretaryNow').onclick = askSecretaryNow; $('#btnStop').onclick = stop; $('#btnClear').onclick = () => { if (confirm('清空前先自動儲存本次會議，確定繼續？')) { if (state.messages.length) saveMeeting(); state.messages = []; state.topic = ''; state.round = 0; saveSession(); renderChat(); status('idle'); } };
     $('#btnPrivateSend').onclick = sendPrivateMessage; $('#privateInput').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendPrivateMessage(); } }; $('#btnPrivatePublish').onclick = sendPrivateToMeeting; $('#btnPrivateClear').onclick = () => { if (confirm('清空這個 1對1 私聊？')) clearPrivateChat(); }; $('#privateHighToggle').onchange = () => {}; $$('[data-close="private"]').forEach(e => e.onclick = closePrivateChat); $('#chat').addEventListener('scroll', updateJumpLatest); $('#btnJumpLatest').onclick = () => { $('#chat').scrollTo({ top: $('#chat').scrollHeight, behavior: 'smooth' }); updateJumpLatest(); }; $('#btnPrivateSend').onclick = sendPrivateMessage; $('#btnSend').onclick = () => rt.interjecting ? sendInterject() : rt.busy ? (rt.paused ? resume() : pause()) : startMeeting(); $('#btnInterject').onclick = beginInterject;
