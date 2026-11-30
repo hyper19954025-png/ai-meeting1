@@ -1433,6 +1433,14 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .expert-attendance-modal.open .expert-attendance-panel{z-index:100000!important;background:#161626!important;visibility:visible!important;opacity:1!important}
 #btn-experts-panel{pointer-events:auto!important;position:relative;z-index:50;touch-action:manipulation}
 
+/* v3.2.6 expert row: 1 : 2 : 1 grid */
+#expertCallbar.compact-controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;align-items:stretch;overflow:visible}
+#expertCallbar.compact-controls .assistant-call{grid-column:1;width:100%;min-width:0}
+#expertCallbar.compact-controls #btn-experts-panel{grid-column:2 / span 2;width:100%;min-width:0;max-width:none}
+#expertCallbar.compact-controls .quick-role-btn{grid-column:4;width:100%;min-width:0}
+#expertCallbar.compact-controls .speaking-status{position:absolute;grid-column:1 / -1;pointer-events:none}
+#btn-experts-panel{pointer-events:auto!important;z-index:50!important}
+
 </style>
 </head>
 <body>
@@ -1507,7 +1515,7 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   const LS_SESSION = 'sjt.session.v1';
   const LS_PROJECTS = 'sjt.projects.v1';
   const LS_HISTORY = 'sjt.history.v1';
-  // v3.2.6 | Major.Minor.Patch | Minor=專家委派、快捷列四等分與鍵盤 flex 版面
+  // v3.2.7 | Major.Minor.Patch | Minor=專家委派、快捷列四等分與鍵盤 flex 版面
   const APP_VERSION='3.2.6';
   const HIGHEST_DISCIPLINE = '【最高紀律：嚴禁越權決策】你是專業的幕僚與資訊整理顧問，最終決策權 100% 歸屬於主持人（使用者）。\n1. 嚴禁擅自替主持人做決定、拍板定案，或自行啟動未經授權的新任務、新規格或改版。\n2. 你的核心職責是：蒐集並結構化整理主持人需要的資料、客觀分析 2～3 個可行方案的優缺點與風險（列出選項供比較），並精簡呈現關鍵數據。\n3. 每次發言的最後，必須停留在「整理完畢、等待主持人拍板」的狀態，用「【待主持人裁示】」列出你需要主持人決定的關鍵問題，將選擇權完整交還給主持人。';
   const LS_LAST_COMPLETED = 'lastCompletedRound';
@@ -1818,22 +1826,24 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 
   /* ---------- UI rendering ---------- */
   function renderProjectSelect() { const sel = $('#projectSelect'); if (sel) { sel.innerHTML = '<option value="">不載入專案背景</option>' + projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); sel.value = activeProjectId || ''; } const button = $('#projectCurrentButton'); if (button) button.textContent = selectedProject() ? `📁 ${selectedProject().name}⌄` : '📁 未載入專案⌄'; }
-  function ensureSelection() { settings.members.forEach(m => { if (!rt.selection[m.id]) rt.selection[m.id] = { attend: m.enabled !== false, tier: 'low' }; }); Object.keys(rt.selection).forEach(id => { if (!settings.members.some(m => m.id === id)) delete rt.selection[id]; }); }
-  function selectedAttendees() { ensureSelection(); return settings.members.filter(m => rt.selection[m.id]?.attend); }
+  function currentTeamMembers() { const team = activeTeam(); const members = Array.isArray(team?.members) && team.members.length ? team.members : (Array.isArray(settings.members) ? settings.members : []); if (members.length && settings.members !== members) settings.members = members; return members; }
+  function ensureSelection() { const members = currentTeamMembers(); members.forEach(m => { if (!rt.selection[m.id]) rt.selection[m.id] = { attend: m.attending !== false && m.enabled !== false, tier: 'low' }; else if (typeof rt.selection[m.id].attend !== 'boolean') rt.selection[m.id].attend = m.attending !== false && m.enabled !== false; }); Object.keys(rt.selection).forEach(id => { if (!members.some(m => m.id === id)) delete rt.selection[id]; }); }
+  function selectedAttendees() { ensureSelection(); return currentTeamMembers().filter(m => rt.selection[m.id]?.attend); }
   function resetTiers() { ensureSelection(); settings.members.forEach(m => { rt.selection[m.id].tier = 'low'; }); renderExpertControls(); }
   function renderExpertControls() {
     ensureSelection();
-    const count = settings.members.length;
+    const members = currentTeamMembers();
+    const count = members.length;
     const attending = selectedAttendees().length;
-    const countButton = $('#btnExpertAttendance');
+    const countButton = $('#btn-experts-panel');
     if (countButton) countButton.textContent = `👥 專家（${attending}/${count}）`;
     const panel = $('#expertAttendancePanel');
     if (!panel) return;
-    panel.innerHTML = `<div class="attendance-panel-head"><strong>本回合專家點名</strong><button type="button" class="text-btn" data-close-attendance>關閉</button></div><div class="attendance-list">${settings.members.map((m, i) => { const sel = rt.selection[m.id]; const tier = sel.tier === 'high' ? 'high' : 'low'; return `<div class="attendance-row ${sel.attend ? 'attending' : 'silent'}"><button type="button" class="attendance-toggle" data-toggle-attend="${esc(m.id)}"><span class="expert-avatar">${esc(m.avatar)}</span><span>${esc(m.name)}</span><small>${sel.attend ? '出席' : '旁聽'}</small></button><span class="order-buttons"><button type="button" data-move-member="${esc(m.id)}" data-direction="up" ${i === 0 ? 'disabled' : ''} aria-label="${esc(m.name)} 上移">▲</button><button type="button" data-move-member="${esc(m.id)}" data-direction="down" ${i === settings.members.length - 1 ? 'disabled' : ''} aria-label="${esc(m.name)} 下移">▼</button></span><button type="button" class="attendance-tier ${tier === 'high' ? 'high' : ''}" data-toggle-tier="${esc(m.id)}" ${sel.attend ? '' : 'disabled'}>${tier === 'high' ? '🔥 高階' : '◇ 日常'}</button><button type="button" class="attendance-private" data-private-member="${esc(m.id)}">💬</button></div>`; }).join('')}</div><div class="attendance-panel-foot"><button type="button" class="quick-role-btn" id="btnPanelQuickEdit">✏️ 編輯角色</button><button type="button" class="all-high" id="btnAllHigh">🔥<span>全體高階</span></button></div>`;
+    panel.innerHTML = `<div class="attendance-panel-head"><strong>本回合專家點名</strong><button type="button" class="text-btn" data-close-attendance>關閉</button></div><div class="attendance-list">${members.map((m, i) => { const sel = rt.selection[m.id]; const tier = sel.tier === 'high' ? 'high' : 'low'; return `<div class="attendance-row ${sel.attend ? 'attending' : 'silent'}"><button type="button" class="attendance-toggle" data-toggle-attend="${esc(m.id)}"><span class="expert-avatar">${esc(m.avatar)}</span><span>${esc(m.name)}</span><small>${sel.attend ? '出席' : '旁聽'}</small></button><span class="order-buttons"><button type="button" data-move-member="${esc(m.id)}" data-direction="up" ${i === 0 ? 'disabled' : ''} aria-label="${esc(m.name)} 上移">▲</button><button type="button" data-move-member="${esc(m.id)}" data-direction="down" ${i === members.length - 1 ? 'disabled' : ''} aria-label="${esc(m.name)} 下移">▼</button></span><button type="button" class="attendance-tier ${tier === 'high' ? 'high' : ''}" data-toggle-tier="${esc(m.id)}" ${sel.attend ? '' : 'disabled'}>${tier === 'high' ? '🔥 高階' : '◇ 日常'}</button><button type="button" class="attendance-private" data-private-member="${esc(m.id)}">💬</button></div>`; }).join('')}</div><div class="attendance-panel-foot"><button type="button" class="quick-role-btn" id="btnPanelQuickEdit">✏️ 編輯角色</button><button type="button" class="all-high" id="btnAllHigh">🔥<span>全體高階</span></button></div>`;
   }
   function setExpertsPanel(open) { const modal = $('#expertAttendanceModal'); if (!modal) return; rt.attendanceOpen = !!open; modal.classList.toggle('open', !!open); modal.setAttribute('aria-hidden', open ? 'false' : 'true'); if (open) { modal.style.setProperty('display', 'flex', 'important'); modal.style.setProperty('visibility', 'visible', 'important'); modal.style.setProperty('opacity', '1', 'important'); } else { modal.style.removeProperty('display'); modal.style.removeProperty('visibility'); modal.style.removeProperty('opacity'); } }
   function toggleExpertsPanel() { setExpertsPanel(!rt.attendanceOpen); }
-  function syncSpeakingUI() { const b = $('#btnExpertAttendance'); const speaking = rt.speaking; if (b) b.classList.toggle('speaking', !!speaking); const capsule = $('#speakingStatus'); if (capsule) { capsule.textContent = speaking ? `💬 ${speaking.name} 發言中…` : ''; capsule.hidden = !speaking; } }
+  function syncSpeakingUI() { const b = $('#btn-experts-panel'); const speaking = rt.speaking; if (b) b.classList.toggle('speaking', !!speaking); const capsule = $('#speakingStatus'); if (capsule) { capsule.textContent = speaking ? `💬 ${speaking.name} 發言中…` : ''; capsule.hidden = !speaking; } }
 
   function displayProvider(m) { if (m.provider.startsWith('channel:')) return channelName(m.provider); return providerLabel(m.provider); }
   function chatAtBottom() { const chat = $('#chat'); return !chat || chat.scrollHeight - chat.scrollTop - chat.clientHeight <= 80; }
