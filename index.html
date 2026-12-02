@@ -1522,6 +1522,17 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
 .page-main .top-control-grid>button{min-height:38px}
 button:disabled{border:1px solid transparent!important;background:rgba(255,255,255,.03)!important;opacity:.4!important;pointer-events:none!important}
 .composer{display:block!important;visibility:visible!important;opacity:1!important;min-height:0;flex-shrink:0}
+/* v3.3.0 diagnostics and safe restart */
+.diagnostic-top-btn{min-height:32px;padding:6px 8px;border-radius:9px;background:#181929!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;font-size:11px;font-weight:800;white-space:nowrap}
+.diagnostic-top-btn:active{transform:scale(.96)}
+.diagnostics-modal{display:none;position:fixed;inset:0;z-index:100001;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}
+.diagnostics-modal.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.diagnostics-scrim{position:absolute;inset:0}
+.diagnostics-panel{position:relative;z-index:1;width:min(560px,100%);max-height:min(86dvh,760px);overflow:hidden;background:#161626;border:1px solid rgba(255,255,255,.22);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.86)}
+.diagnostics-body{overflow:auto;padding:12px 16px;line-height:1.55}
+.diagnostic-block{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.diagnostic-block:last-child{border-bottom:0}.diagnostic-block h3{margin:0 0 6px;color:#fff;font-size:14px}.diagnostic-block p{margin:4px 0;color:var(--txt-dim);font-size:12px;overflow-wrap:anywhere}.diagnostic-action{margin-top:8px}.diagnostic-errors{margin:6px 0 0;padding-left:20px;color:var(--txt-dim);font-size:11px;overflow-wrap:anywhere}.diagnostics-panel .modal-foot{display:flex;padding:12px 16px;border-top:1px solid rgba(255,255,255,.12)}
+@media (max-width:520px){.top-actions{gap:4px}.diagnostic-top-btn{padding:6px 6px;font-size:10px}.diagnostics-modal{padding:10px}.diagnostics-panel{max-height:88dvh}}
 
 </style>
 </head>
@@ -1549,14 +1560,14 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.2.9 (最新部署版)</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.3.0</small></section>
         </div>
       </section>
 
       <section class="app-page page-main" data-page="main" aria-label="AI會議室主頁">
         <header class="topbar">
           <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span></div></div>
-          <div class="top-actions"><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
+          <div class="top-actions"><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><button class="diagnostic-top-btn" id="btnSystemCheck" type="button" aria-label="開啟系統狀態檢查" title="系統狀態檢查">檢查</button><button class="diagnostic-top-btn" id="btnForceRestart" type="button" aria-label="強制重啟" title="強制重啟">重啟</button><span class="pill" id="modeToggle" role="button" tabindex="0"><span class="dot"></span><span id="modeText">免費模式</span></span></div>
         </header>
         <div class="project-context project-switch-row" id="projectContext"><div class="top-control-grid"><button type="button" class="project-current-button" id="projectCurrentButton" data-navigate="projects" aria-label="開啟專案資料庫">📁 專案</button><button type="button" class="attendance-button" id="btn-experts-panel" data-action="toggle-experts">👥 專家（0/0）</button><button type="button" class="secretary-menu-button" id="btnSecretaryMenu" aria-expanded="false" aria-haspopup="menu">📋 秘書</button></div><div class="secretary-menu" id="secretaryMenu" aria-hidden="true"><button type="button" data-secretary-action="assistant">💬 對話</button><button type="button" data-secretary-action="doc">▤ 定案書</button><button type="button" data-secretary-action="secretary">📋 統整</button><button type="button" data-secretary-action="clear">⌫ 清空</button></div><div class="expert-callbar-wrap" aria-hidden="true"></div></div>
         <div class="seats" id="seatStrip" aria-hidden="true" style="display:none"></div>
@@ -1585,6 +1596,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   <button id="pause-banner" type="button" aria-live="polite">對話已暫停，點擊繼續</button>
   <div class="modal" id="docModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="設計定案書"><div class="scrim" data-close="doc"></div><div class="modal-panel"><header class="modal-head"><h2>最終設計定案書</h2><button class="text-btn" data-close="doc" type="button">關閉</button></header><div class="modal-body"><div id="docContent" class="doc"></div></div><div class="modal-foot"><button class="btn-solid" id="btnCopy" type="button">▣ 複製 Markdown</button><button class="btn-outline" id="btnDownload" type="button">⇩ 下載 .md</button><button class="btn-outline" id="btnMergeProject" type="button">📥 合併更新目前專案庫</button></div></div></div>
   <div class="modal preview-modal" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="預覽設計畫面"><div class="scrim" data-close="preview"></div><div class="modal-panel"><header class="modal-head"><h2>👁️ 預覽設計畫面</h2><button class="text-btn" data-close="preview" type="button">✕ 關閉預覽</button></header><div class="preview-frame-wrap"><iframe id="previewFrame" title="AI 設計預覽" sandbox="allow-scripts"></iframe></div></div></div>
+  <div class="modal diagnostics-modal" id="diagnosticsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="系統狀態檢查"><div class="diagnostics-scrim" data-close-diagnostics></div><div class="diagnostics-panel"><header class="modal-head"><h2>🔎 系統狀態檢查</h2><button class="text-btn" id="btnDiagnosticClose" type="button" aria-label="關閉系統狀態檢查">關閉</button></header><div class="diagnostics-body" id="diagnosticsContent"></div><footer class="modal-foot"><button class="btn-solid" id="btnDiagnosticRestart" type="button">強制重啟</button></footer></div></div>
   <div class="toast" id="toast"></div>
 </div>
 <script>
@@ -1599,8 +1611,12 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   const LS_SESSION = 'sjt.session.v1';
   const LS_PROJECTS = 'sjt.projects.v1';
   const LS_HISTORY = 'sjt.history.v1';
-  // v3.2.9 | 安全遷移舊版設定、專案與會議資料，禁止空白覆寫
-  const APP_VERSION='3.2.9';
+  // v3.3.0 | 安全診斷與恢復；既有資料遷移邏輯不變
+  const APP_VERSION='3.3.0';
+  const recentErrors = [];
+  const recordRuntimeError = (error, source = 'JavaScript') => { const message = String(error?.message || error || 'Unknown error').slice(0, 240); recentErrors.push({ source, message, at: new Date().toLocaleTimeString('zh-TW', { hour12: false }) }); if (recentErrors.length > 8) recentErrors.shift(); };
+  window.addEventListener('error', e => recordRuntimeError(e.error || e.message, 'JavaScript'));
+  window.addEventListener('unhandledrejection', e => recordRuntimeError(e.reason, 'Promise'));
   const HIGHEST_DISCIPLINE = '【最高紀律：嚴禁越權決策】你是專業的幕僚與資訊整理顧問，最終決策權 100% 歸屬於主持人（使用者）。\n1. 嚴禁擅自替主持人做決定、拍板定案，或自行啟動未經授權的新任務、新規格或改版。\n2. 你的核心職責是：蒐集並結構化整理主持人需要的資料、客觀分析 2～3 個可行方案的優缺點與風險（列出選項供比較），並精簡呈現關鍵數據。\n3. 每次發言的最後，必須停留在「整理完畢、等待主持人拍板」的狀態，用「【待主持人裁示】」列出你需要主持人決定的關鍵問題，將選擇權完整交還給主持人。';
   const LS_LAST_COMPLETED = 'lastCompletedRound';
   const LS_MODEL_CACHE = 'sjt.models.cache.v1';
@@ -1792,7 +1808,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
       projectsOut.push(project); localStorage.setItem(`project_${project.id}_messages`, JSON.stringify(messages)); localStorage.setItem(`project_${project.id}_data`, JSON.stringify({ ...project, messages })); migrated = true;
     }
     if (projectsOut.length && (!canonicalProjects.length || projectsOut.length > canonicalProjects.length)) { localStorage.setItem(LS_PROJECTS, JSON.stringify(projectsOut)); migrated = true; }
-    if (migrated) localStorage.setItem('sjt.migration.v3.2.9', JSON.stringify({ at: Date.now(), source: 'legacy-localStorage', protected: true }));
+    if (migrated) localStorage.setItem('sjt.migration.v3.3.0', JSON.stringify({ at: Date.now(), source: 'legacy-localStorage', protected: true }));
   }
   function loadSettings() {
     const base = defaultSettings();
@@ -1897,6 +1913,38 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   const rt = { privateTarget: null, busy: false, paused: false, aborted: false, queue: [], qi: 0, gate: null, controller: null, interjecting: false, typing: null, doc: '', docBusy: false, installPrompt: null, selection: {}, page: 'main', attachments: [], turnAttachments: [], selectedText: '', selectedRange: null, secretaryCounter: 0, secretaryBusy: false, isFlushing: false, offline: !navigator.onLine, hidden: false, pauseIndex: 0, pollTimer: null, idleMemberRender: null, projectEpoch: 0, secretaryController: null, privateController: null, speaking: null, teamPickerOpen: false, attendanceOpen: false, inspirationPlan: null };
   let draft = null;
   function setLayerOpen(selector, open) { const el = typeof selector === 'string' ? $(selector) : selector; if (!el) return; el.classList.toggle('open', !!open); el.setAttribute('aria-hidden', open ? 'false' : 'true'); if (open) { el.style.removeProperty('display'); el.style.removeProperty('visibility'); el.style.removeProperty('pointer-events'); el.style.removeProperty('opacity'); } else { el.style.setProperty('display', 'none', 'important'); el.style.setProperty('visibility', 'hidden', 'important'); el.style.setProperty('pointer-events', 'none', 'important'); el.style.setProperty('opacity', '0', 'important'); } }
+  function forceRestart() {
+    ['#quickEditModal', '#privateChatModal', '#expertAttendanceModal', '#inspirationModal', '#docModal', '#previewModal', '#translationCard', '#selectionTools', '#teamPickerPanel', '#secretaryMenu', '#offlineOverlay', '#quotaWarning'].forEach(selector => { const el = $(selector); if (!el) return; el.classList.remove('open', 'show'); el.setAttribute('aria-hidden', 'true'); el.style.setProperty('display', 'none', 'important'); el.style.setProperty('visibility', 'hidden', 'important'); el.style.setProperty('pointer-events', 'none', 'important'); el.style.setProperty('opacity', '0', 'important'); });
+    $$('.scrim, .attendance-scrim, .diagnostics-scrim').forEach(el => { el.style.setProperty('display', 'none', 'important'); el.style.setProperty('pointer-events', 'none', 'important'); });
+    $$('button:disabled').forEach(button => { button.disabled = false; button.removeAttribute('aria-disabled'); });
+    rt.busy = false; rt.paused = false; rt.aborted = true; rt.interjecting = false; rt.isFlushing = false; rt.docBusy = false; rt.secretaryBusy = false; rt.controller?.abort?.(); rt.secretaryController?.abort?.(); rt.privateController?.abort?.(); rt.gate = null;
+    try { sessionStorage.clear(); } catch {}
+    window.location.reload();
+  }
+  function scanSystemStatus() {
+    const overlaySelectors = ['.modal.open', '.private-chat-modal.open', '.quick-edit-modal.open', '.expert-attendance-modal.open', '.inspiration-modal.open', '#teamPickerPanel.open', '#secretaryMenu.open', '.translation-card.open', '.selection-tools.show'];
+    const overlays = overlaySelectors.flatMap(selector => $$(selector)).filter(el => { const style = getComputedStyle(el); return style.pointerEvents !== 'none' && style.visibility !== 'hidden' && style.display !== 'none'; }).map(el => `#${el.id || el.className}`);
+    const keyButtons = ['#btnSave', '#btnAddMember', '#btnAddMemberBottom', '#btnSyncModelsKeys', '#btnSyncModelsRoles', '#btnExportBackup', '#btnImportBackupText', '#btnWipe'].map(selector => $(selector)).filter(Boolean);
+    const disabledButtons = keyButtons.filter(button => button.disabled).map(button => button.id);
+    const savedSettings = (() => { try { return JSON.parse(localStorage.getItem(LS_SETTINGS) || 'null'); } catch { return null; } })();
+    const oldKeys = Object.keys(localStorage).filter(key => ![LS_SETTINGS, LS_SESSION, LS_PROJECTS, LS_HISTORY, LS_MODEL_CACHE].includes(key) && /(settings|config|apikey|keys|experts|members|teams|assistant|secretary|project|meeting|backup)/i.test(key));
+    const members = Array.isArray(settings?.members) ? settings.members.length : 0;
+    const keys = Object.values(settings?.keys || {}).filter(value => String(value || '').trim()).length;
+    return { overlays, disabledButtons, members, projects: Array.isArray(projects) ? projects.length : 0, keys, savedSettingsPresent: !!savedSettings, oldKeys, errors: recentErrors.slice() };
+  }
+  function renderSystemStatus() {
+    const data = scanSystemStatus(); const panel = $('#diagnosticsContent'); if (!panel) return;
+    const overlayText = data.overlays.length ? `發現可能攔截點：${data.overlays.join('、')}` : '未發現可見的全螢幕遮罩攔截。';
+    const buttonText = data.disabledButtons.length ? `關鍵按鈕被停用：${data.disabledButtons.join('、')}` : '關鍵按鈕目前沒有被錯誤停用。';
+    const dataText = `專家席次：${data.members} 位；專案：${data.projects} 個；已填金鑰：${data.keys} 個；目前設定資料：${data.savedSettingsPresent ? '存在' : '空白或尚未建立'}`;
+    const legacyText = data.oldKeys.length ? `掃描到可檢查的舊版／備份鍵：${data.oldKeys.slice(0, 12).join('、')}` : '未掃描到額外舊版／備份鍵。';
+    const errors = data.errors.length ? data.errors.map(x => `<li>[${esc(x.at)}] ${esc(x.source)}：${esc(x.message)}</li>`).join('') : '<li>目前沒有攔截到的 JavaScript 錯誤。</li>';
+    panel.innerHTML = `<section class="diagnostic-block"><h3>按鈕與遮罩狀態</h3><p>${esc(overlayText)}</p><p>${esc(buttonText)}</p><button class="btn-outline diagnostic-action" data-diagnostic-action="unlock">一鍵解除遮罩鎖死</button></section><section class="diagnostic-block"><h3>頁面與資料完整性</h3><p>${esc(dataText)}</p><p>${esc(legacyText)}</p><button class="btn-outline diagnostic-action" data-diagnostic-action="migrate">一鍵重新讀取／遷移資料</button></section><section class="diagnostic-block"><h3>最近錯誤紀錄</h3><ul class="diagnostic-errors">${errors}</ul></section>`;
+  }
+  function openDiagnostics() { renderSystemStatus(); setLayerOpen('#diagnosticsModal', true); }
+  function unlockOverlays() { ['#quickEditModal', '#privateChatModal', '#expertAttendanceModal', '#inspirationModal', '#docModal', '#previewModal', '#translationCard', '#selectionTools', '#teamPickerPanel', '#secretaryMenu'].forEach(selector => { const el = $(selector); if (!el) return; el.classList.remove('open', 'show'); el.setAttribute('aria-hidden', 'true'); el.style.setProperty('display', 'none', 'important'); el.style.setProperty('visibility', 'hidden', 'important'); el.style.setProperty('pointer-events', 'none', 'important'); }); $$('button:disabled').forEach(button => { button.disabled = false; button.removeAttribute('aria-disabled'); }); if ($('#diagnosticsModal')) setLayerOpen('#diagnosticsModal', true); renderSystemStatus(); toast('已解除遮罩與按鈕鎖定'); }
+  function migrateAndReload() { migrateLegacyStorage(); toast('已完成防空白資料檢查，準備重新載入…'); setTimeout(() => window.location.reload(), 180); }
+
   function closeTransientLayers() { setLayerOpen('#privateChatModal', false); setLayerOpen('#quickEditModal', false); setLayerOpen('#docModal', false); setLayerOpen('#previewModal', false); setLayerOpen('#inspirationModal', false); setExpertsPanel(false); setTeamPicker(false); $('#secretaryMenu')?.classList.remove('open'); $('#secretaryMenu')?.setAttribute('aria-hidden', 'true'); rt.privateTarget = null; document.body.style.overflow = ''; }
   function setPage(page) { const next = ['settings', 'main', 'projects'].includes(page) ? page : 'main'; rt.page = next; const track = $('#pageTrack'); if (track) { track.dataset.page = next; track.style.transform = ''; track.style.transition = ''; } $('#sheet')?.setAttribute('aria-hidden', next === 'settings' ? 'false' : 'true'); $('#projectModal')?.setAttribute('aria-hidden', next === 'projects' ? 'false' : 'true'); if (next !== 'main') closeTransientLayers(); if (next === 'main') $('#input')?.blur(); }
   function bindPageSwipe() {
@@ -2221,6 +2269,11 @@ ${a.text}
   /* ---------- Binding ---------- */
   function bind() {
     const bindClick = (id, handler) => { const el = $(id); if (el) el.onclick = handler; };
+    bindClick('#btnForceRestart', forceRestart);
+    bindClick('#btnSystemCheck', openDiagnostics);
+    bindClick('#btnDiagnosticRestart', forceRestart);
+    bindClick('#btnDiagnosticClose', () => setLayerOpen('#diagnosticsModal', false));
+    $('#diagnosticsModal')?.addEventListener('click', e => { if (e.target.matches('[data-close-diagnostics], .diagnostics-scrim')) setLayerOpen('#diagnosticsModal', false); const action = e.target.closest('[data-diagnostic-action]')?.dataset.diagnosticAction; if (action === 'unlock') unlockOverlays(); if (action === 'migrate') migrateAndReload(); });
     document.addEventListener('click', e => {
       const close = e.target.closest?.('[data-close]');
       if (!close) return;
