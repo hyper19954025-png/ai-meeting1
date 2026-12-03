@@ -1110,11 +1110,11 @@ html, body {
 .error-friendly details { margin-top:7px; color:#ffb3bf; font-size:11px; }
 .error-friendly summary { cursor:pointer; color:#ffc0ca; }
 .error-friendly code { display:block; white-space:pre-wrap; word-break:break-word; margin-top:5px; }
-.private-chat-modal { position:fixed; inset:0; z-index:90; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
+.private-chat-modal { position:fixed; inset:0; height:var(--private-viewport-height, 100dvh); max-height:var(--private-viewport-height, 100dvh); z-index:90; display:flex; align-items:flex-end; justify-content:center; pointer-events:none; }
 .private-chat-modal.open { pointer-events:auto; }
 .private-chat-modal .scrim { position:absolute; inset:0; background:rgba(0,0,0,.7); opacity:0; transition:.25s; }
 .private-chat-modal.open .scrim { opacity:1; }
-.private-chat-panel { position:relative; width:100%; max-width:780px; height:min(86dvh,760px); display:flex; flex-direction:column; background:#0b0d13; border:1px solid var(--line); border-radius:22px 22px 0 0; transform:translateY(110%); transition:.32s cubic-bezier(.22,1,.36,1); box-shadow:0 -20px 60px rgba(0,0,0,.6); }
+.private-chat-panel { position:relative; width:100%; max-width:780px; height:min(86%,760px); max-height:100%; display:flex; flex-direction:column; background:#0b0d13; border:1px solid var(--line); border-radius:22px 22px 0 0; transform:translateY(110%); transition:.32s cubic-bezier(.22,1,.36,1); box-shadow:0 -20px 60px rgba(0,0,0,.6); }
 .private-chat-modal.open .private-chat-panel { transform:translateY(0); }
 .private-chat-messages { flex:1; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
 .private-empty { margin:auto; color:var(--txt-faint); font-size:13px; text-align:center; }
@@ -1560,7 +1560,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.3.2</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.3.3</small></section>
         </div>
       </section>
 
@@ -2189,7 +2189,7 @@ ${a.text}
   function privateTargetInfo() { const t = rt.privateTarget; if (!t) return null; if (t.kind === 'assistant') return { kind: 'assistant', id: 'assistant', name: '專屬助理', avatar: '🧑‍💼', config: settings.assistant || defaultSettings().assistant }; const m = settings.members.find(x => x.id === t.id); return m ? { kind: 'member', id: m.id, name: m.name, avatar: m.avatar, config: m } : null; }
   function privateProvider(target, tier = 'low') { const info = privateTargetInfo(); if (!info) return null; if (info.kind === 'assistant') { const a = info.config; const model = tier === 'high' ? (a.highModel || a.model) : a.model; return a.provider?.startsWith('channel:') ? resolveMember({ provider: a.provider, model, fallbackModel: 'gemini-3.5-flash-lite' }) : { provider: a.provider || 'gemini', model: model || 'gemini-3.5-flash-lite', key: settings.keys[a.provider || 'gemini'], fallbackUsed: false, providerLabel: providerLabel(a.provider || 'gemini') }; } return resolveMember(info.config, tier); }
   function renderPrivateChat() { const info = privateTargetInfo(); if (!info) return; $('#privateChatTitle').textContent = info.kind === 'assistant' ? '秘書' : `與「${info.name}」的 1對1 私聊`; const list = privateMessages(rt.privateTarget); $('#privateChatMessages').innerHTML = list.length ? list.map(x => `<div class="private-msg ${x.role === 'user' ? 'user' : 'bot'}"><strong>${x.role === 'user' ? '我' : info.name}</strong><p>${esc(x.text).replace(/\n/g, '<br>')}</p></div>`).join('') : '<div class="private-empty">這裡是獨立私聊，不會洗版公開會議室。</div>'; const box = $('#privateChatMessages'); box.scrollTop = box.scrollHeight; }
-  function openPrivateChat(kind, id) { rt.privateTarget = { kind, id }; renderPrivateChat(); setLayerOpen('#privateChatModal', true); setTimeout(() => $('#privateInput')?.focus(), 0); }
+  function openPrivateChat(kind, id) { rt.privateTarget = { kind, id }; renderPrivateChat(); setLayerOpen('#privateChatModal', true); syncPrivateChatViewport(window.visualViewport?.height || window.innerHeight); setTimeout(() => { syncPrivateChatViewport(window.visualViewport?.height || window.innerHeight); $('#privateInput')?.focus(); }, 0); }
   function startNewProjectIdea() { const source = $('#privateInput')?.value.trim() || ''; if (!source) return toast('請先在秘書對話輸入想法'); const name = `新專案｜${source.slice(0, 24)}`; const nameInput = $('#newProjectName'); if (nameInput) nameInput.value = name; closePrivateChat(); const input = $('#input'); if (input) { input.value = source; input.dispatchEvent(new Event('input', { bubbles: true })); } if (nameInput) { createProject(); setTimeout(() => openInspiration(), 160); } else { setPage('projects'); toast('請先建立專案，再使用靈感拆解'); } }
   function closePrivateChat() { setLayerOpen('#privateChatModal', false); rt.privateTarget = null; $('#privateInput')?.blur(); resetViewportAfterKeyboard(); }
   function clearPrivateChat() { const t = rt.privateTarget; if (!t) return; state.privateChats[privateKey(t)] = []; saveSession(); renderPrivateChat(); }
@@ -2210,11 +2210,25 @@ ${a.text}
     const input = $('#input'); if (input) { input.value = state.draft; input.dispatchEvent(new Event('input')); }
     renderChat(); const chat = $('#chat'); if (chat) chat.scrollTop = Number(cp.scrollTop) || 0; return true;
   }
+  function syncPrivateChatViewport(height) {
+    const modal = $('#privateChatModal');
+    if (!modal) return;
+    const viewportHeight = Math.max(1, Math.round(height || window.innerHeight || 1));
+    const panelHeight = Math.min(Math.max(220, Math.round(viewportHeight * .86)), 760);
+    modal.style.setProperty('--private-viewport-height', `${viewportHeight}px`);
+    if (modal.classList.contains('open')) {
+      modal.style.setProperty('height', `${viewportHeight}px`, 'important');
+      modal.style.setProperty('max-height', `${viewportHeight}px`, 'important');
+      const panel = $('.private-chat-panel', modal);
+      if (panel) { panel.style.setProperty('height', `${panelHeight}px`, 'important'); panel.style.setProperty('max-height', `${panelHeight}px`, 'important'); }
+    }
+  }
   function syncAppViewportHeight() {
     const vv = window.visualViewport;
     const height = Math.max(1, Math.round(vv?.height || window.innerHeight || document.documentElement.clientHeight || 1));
     document.documentElement.style.setProperty('--app-viewport-height', `${height}px`);
     document.documentElement.style.setProperty('--keyboard-offset', '0px');
+    syncPrivateChatViewport(height);
     const app = $('#app');
     if (app) { app.style.position = 'fixed'; app.style.top = '0'; app.style.left = '0'; app.style.right = '0'; app.style.bottom = 'auto'; app.style.overflow = 'hidden'; app.style.height = `${height}px`; app.style.maxHeight = `${height}px`; }
     if (vv && vv.height < window.innerHeight - 100) window.scrollTo(0, 0);
@@ -2223,11 +2237,11 @@ ${a.text}
   function bindKeyboardViewportRecovery() {
     const calibrate = () => { syncAppViewportHeight(); window.scrollTo(0, 0); };
     calibrate();
-    document.addEventListener('focusin', e => { if (e.target.matches?.('textarea, input')) { [0, 50, 150, 300].forEach(delay => setTimeout(() => { calibrate(); $('#chat')?.scrollTo({ top: $('#chat').scrollHeight, behavior: delay ? 'smooth' : 'auto' }); }, delay)); } });
+    document.addEventListener('focusin', e => { if (e.target.matches?.('textarea, input')) { [0, 50, 150, 300].forEach(delay => setTimeout(() => { calibrate(); if (e.target.id === 'privateInput') { syncPrivateChatViewport(window.visualViewport?.height || window.innerHeight); $('#privateChatMessages')?.scrollTo({ top: $('#privateChatMessages').scrollHeight, behavior: delay ? 'smooth' : 'auto' }); e.target.scrollIntoView({ behavior: delay ? 'smooth' : 'auto', block: 'nearest' }); } else { $('#chat')?.scrollTo({ top: $('#chat').scrollHeight, behavior: delay ? 'smooth' : 'auto' }); } }, delay)); } });
     window.addEventListener('resize', calibrate, { passive: true });
     window.addEventListener('orientationchange', () => setTimeout(calibrate, 120), { passive: true });
     $$('textarea, input').forEach(field => {
-      field.addEventListener('focus', () => [0, 50, 150, 300].forEach(delay => setTimeout(calibrate, delay)), { passive: true });
+      field.addEventListener('focus', () => [0, 50, 150, 300].forEach(delay => setTimeout(() => { calibrate(); if (field.id === 'privateInput') syncPrivateChatViewport(window.visualViewport?.height || window.innerHeight); }, delay)), { passive: true });
       field.addEventListener('blur', () => [50, 150, 300].forEach(delay => setTimeout(calibrate, delay)), { passive: true });
     });
     if (window.visualViewport) {
