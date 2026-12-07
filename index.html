@@ -1560,7 +1560,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.3.4</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.3.5</small></section>
         </div>
       </section>
 
@@ -1853,7 +1853,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
     ensureSelection();
   }
   function readProjectMessages(id) { try { const value = JSON.parse(localStorage.getItem(projectMessagesKey(id)) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } }
-  function loadProjectRoom(id) {
+  function loadProjectRoom(id, resetSelection = false) {
     if (!id) return;
     let data = {};
     try { data = JSON.parse(localStorage.getItem(projectDataKey(id)) || '{}') || {}; } catch { data = {}; }
@@ -1867,7 +1867,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
       settings = loadSettingsFrom({ ...settings, ...data.settings });
       window.__SJT.settings = settings;
     }
-    restoreProjectSelection(data);
+    if (resetSelection) { rt.selection = {}; ensureSelection(); } else restoreProjectSelection(data);
   }
   function saveCurrentProject() {
     if (!activeProjectId) return;
@@ -1880,7 +1880,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   }
   function saveSession() { saveCurrentProject(); }
   function clearRuntimeState() {
-    rt.aborted = true; rt.busy = false; rt.paused = false; rt.queue = []; rt.qi = 0; rt.selection = {}; rt.privateTarget = null; rt.typing = null; rt.attachments = []; rt.turnAttachments = []; rt.secretaryCounter = 0; rt.pauseIndex = 0;
+    rt.aborted = true; rt.busy = false; rt.paused = false; rt.queue = []; rt.qi = 0; rt.privateTarget = null; rt.typing = null; rt.attachments = []; rt.turnAttachments = []; rt.secretaryCounter = 0; rt.pauseIndex = 0;
     if (rt.gate) { rt.gate(); rt.gate = null; }
     if (rt.controller) { try { rt.controller.abort(); } catch {} rt.controller = null; } if (rt.secretaryController) { try { rt.secretaryController.abort(); } catch {} rt.secretaryController = null; } if (rt.privateController) { try { rt.privateController.abort(); } catch {} rt.privateController = null; }
     hideTyping(); renderAttachments();
@@ -1903,8 +1903,8 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   }
   async function switchProject(id) {
     const p = projects.find(x => x.id === id); if (!p || id === activeProjectId) return;
-    clearRuntimeState(); activeProjectId = id; state.projectId = id; rt.projectEpoch = (rt.projectEpoch || 0) + 1;
-    projectTransition(() => { loadProjectRoom(id); ensureSelection(); renderProjectSelect(); renderProjectList(); renderTeamSwitcher(); renderExpertControls(); renderChat(); updateUI(); setPage('main'); saveActiveProjectId(); });
+    clearRuntimeState(); rt.selection = {}; activeProjectId = id; state.projectId = id; rt.projectEpoch = (rt.projectEpoch || 0) + 1;
+    projectTransition(() => { loadProjectRoom(id, true); ensureSelection(); renderProjectSelect(); renderProjectList(); renderTeamSwitcher(); renderExpertControls(); renderChat(); updateUI(); setPage('main'); saveActiveProjectId(); });
     toast(`已切換至專案：${p.name}`);
   }
   function saveActiveProjectId() { try { localStorage.setItem('activeProjectId', activeProjectId || ''); } catch {} }
@@ -2131,7 +2131,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   function selectProject(id) { switchProject(id); }
   function createProject() { const name = $('#newProjectName').value.trim(); if (!name) { toast('請輸入專案名稱'); return; } const p = { id: 'project-' + uid(), name, background: '', updatedAt: Date.now() }; projects.push(p); localStorage.setItem(projectDataKey(p.id), JSON.stringify({ messages: [], experts: settings.members, settings: roomSettingsSnapshot(), topic: '', round: 0, privateChats: {}, updatedAt: Date.now() })); localStorage.setItem(projectMessagesKey(p.id), '[]'); saveProjects(); $('#newProjectName').value = ''; renderProjectList(); switchProject(p.id); toast('專案已建立並載入'); }
   function saveProject(id) { const el = $(`[data-project-id="${CSS.escape(id)}"]`); const p = projects.find(x => x.id === id); if (!p || !el) return; p.name = $('[data-project-field="name"]', el).value.trim() || '未命名專案'; p.background = $('[data-project-field="background"]', el).value; p.updatedAt = Date.now(); saveProjects(); renderProjectSelect(); if (id === activeProjectId) saveCurrentProject(); toast('專案背景已儲存'); }
-  function deleteProject(id) { const p = projects.find(x => x.id === id); if (!p || !confirm(`確定刪除專案「${p.name}」？`)) return; if (id === activeProjectId) clearRuntimeState(); localStorage.removeItem(projectDataKey(id)); localStorage.removeItem(projectMessagesKey(id)); projects = projects.filter(x => x.id !== id); if (activeProjectId === id) { activeProjectId = projects[0]?.id || ''; state.projectId = activeProjectId; saveActiveProjectId(); if (activeProjectId) loadProjectRoom(activeProjectId); else { state.messages = []; state.topic = ''; state.round = 0; } } saveProjects(); renderProjectList(); renderProjectSelect(); renderChat(); toast('專案已刪除'); }
+  function deleteProject(id) { const p = projects.find(x => x.id === id); if (!p || !confirm(`確定刪除專案「${p.name}」？`)) return; if (id === activeProjectId) clearRuntimeState(); localStorage.removeItem(projectDataKey(id)); localStorage.removeItem(projectMessagesKey(id)); projects = projects.filter(x => x.id !== id); if (activeProjectId === id) { activeProjectId = projects[0]?.id || ''; state.projectId = activeProjectId; saveActiveProjectId(); if (activeProjectId) { rt.selection = {}; loadProjectRoom(activeProjectId, true); } else { state.messages = []; state.topic = ''; state.round = 0; } } saveProjects(); renderProjectList(); renderProjectSelect(); renderChat(); toast('專案已刪除'); }
 
   function backupPayload() { return { version: 1, exportedAt: new Date().toISOString(), settings, projects, session: state, history }; }
   function backupString() { return JSON.stringify(backupPayload(), null, 2); }
