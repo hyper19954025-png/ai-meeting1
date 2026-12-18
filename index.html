@@ -954,12 +954,13 @@ select {
 
 /* ---------- v1.6 三頁左右滑動導覽 ---------- */
 .page-viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; touch-action: pan-y; }
-.page-track { display: flex; width: 300%; height: 100%; transform: translateX(-33.333333%); transition: transform .38s cubic-bezier(.22,1,.36,1); will-change: transform; }
+.page-track { display: flex; width: 400%; height: 100%; transform: translateX(-50%); transition: transform .38s cubic-bezier(.22,1,.36,1); will-change: transform; }
 .page-track[data-page="settings"] { transform: translateX(0); }
-.page-track[data-page="main"] { transform: translateX(-33.333333%); }
-.page-track[data-page="projects"] { transform: translateX(-66.666667%); }
-.app-page { flex: 0 0 33.333333%; min-width: 0; height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
-.page-settings, .page-projects { background: #0b0d13; }
+.page-track[data-page="ai-chat"] { transform: translateX(-25%); }
+.page-track[data-page="main"] { transform: translateX(-50%); }
+.page-track[data-page="projects"] { transform: translateX(-75%); }
+.app-page { flex: 0 0 25%; min-width: 0; height: 100%; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+.page-settings, .page-projects, .page-ai-chat { background: #0b0d13; }
 .page-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; padding: calc(10px + var(--safe-t)) 14px 10px; border-bottom: 1px solid var(--line-soft); background: rgba(8,9,13,.9); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 2; }
 .page-nav h2 { margin: 0; font-size: 15px; font-weight: 750; letter-spacing: .4px; }
 .page-nav-spacer { width: 74px; }
@@ -1565,21 +1566,63 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
 .project-history-entry pre { max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 8px 0; color: var(--txt-faint); font: inherit; line-height: 1.45; }
 .project-history-entry .text-btn { margin: 0 5px 0 0; }
 
-/* v3.4.1 independent review toggle: explicit off/on contrast */
-.page-main .toolbar .tbtn.independent-toggle {
-  background: #11131b !important;
-  border: 1px solid rgba(148, 163, 184, .42) !important;
-  color: #8d96a8 !important;
-  font-weight: 700;
+/* v3.4.2: 獨立按鈕套用與插話按鈕相同的啟用/停用視覺語意 */
+.page-main .toolbar .tbtn.independent-toggle:not(.is-on) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--txt-faint) !important;
   box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
 }
 .page-main .toolbar .tbtn.independent-toggle.is-on {
-  background: linear-gradient(135deg, #f59e0b, #06b6d4) !important;
-  border: 2px solid #fef08a !important;
-  color: #fff !important;
-  font-weight: 900;
-  text-shadow: 0 1px 2px rgba(0,0,0,.55);
-  box-shadow: 0 0 0 2px rgba(245,158,11,.22), 0 0 18px rgba(6,182,212,.58) !important;
+  background: rgba(240,168,107,.12) !important;
+  border: 1px solid rgba(240,168,107,.58) !important;
+  color: #ffe1b9 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+/* v3.4.2 AI 聊天室：獨立於主會議室的聊天室、模型與訊息 */
+.page-ai-chat { min-height:0; }
+.ai-chat-nav { gap:6px; }
+.ai-chat-nav .text-btn { min-width:74px; white-space:nowrap; }
+.ai-chat-nav .text-btn:last-child { text-align:right; }
+.ai-chat-page-body { display:flex; flex:1; flex-direction:column; min-height:0; padding:10px 12px calc(10px + var(--safe-b)); gap:9px; }
+.ai-provider-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; flex:none; }
+.ai-provider-tabs button { min-height:39px; border:1px solid var(--line)!important; border-radius:10px; color:var(--txt-dim)!important; background:rgba(255,255,255,.04)!important; font-size:12px; font-weight:800; }
+.ai-provider-tabs button.on { color:#eeeaff!important; border-color:rgba(124,108,255,.72)!important; background:rgba(124,108,255,.2)!important; }
+.ai-chat-controls { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:6px; align-items:center; flex:none; }
+.ai-chat-controls select { min-width:0; height:38px; padding:0 28px 0 9px; font-size:12px; }
+.ai-chat-controls button { min-height:36px; padding:0 8px; border-radius:9px; font-size:11px; font-weight:750; white-space:nowrap; }
+.ai-model-row { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; flex:none; }
+.ai-model-row select,.ai-model-row input { min-width:0; height:38px; padding:6px 10px; font-size:12px; }
+.ai-room-hint { margin:0; color:var(--txt-faint); font-size:10px; line-height:1.4; }
+.ai-chat-messages { flex:1; min-height:100px; overflow:auto; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column; gap:9px; padding:6px 2px; }
+.ai-chat-empty { margin:auto; max-width:300px; color:var(--txt-faint); text-align:center; font-size:13px; }
+.ai-chat-msg { max-width:90%; padding:10px 12px; border:1px solid var(--line-soft); border-radius:13px; background:var(--panel); overflow-wrap:anywhere; white-space:pre-wrap; font-size:14px; line-height:1.65; }
+.ai-chat-msg.user { align-self:flex-end; background:rgba(124,108,255,.18); border-color:rgba(124,108,255,.3); }
+.ai-chat-msg.assistant { align-self:flex-start; }
+.ai-chat-msg .ai-chat-meta { display:block; margin-bottom:3px; color:var(--txt-faint); font-size:10px; }
+.ai-chat-msg.error { color:#ffd9df; border-color:rgba(255,107,129,.42); background:rgba(255,107,129,.09); }
+.ai-chat-msg details { margin-top:5px; font-size:11px; color:#ffb3bf; }
+.ai-chat-msg details summary { cursor:pointer; }
+.ai-chat-msg details code { display:block; margin-top:5px; white-space:pre-wrap; word-break:break-word; font:11px/1.5 ui-monospace,monospace; }
+.ai-chat-compose { flex:none; border-top:1px solid var(--line-soft); padding-top:8px; }
+.ai-chat-compose textarea { min-height:54px; max-height:28dvh; resize:vertical; background:var(--panel); }
+.ai-chat-compose .ai-chat-compose-actions { display:flex; gap:7px; margin-top:6px; }
+.ai-chat-compose-actions button { min-height:40px; }
+.ai-chat-compose-actions .send-btn { flex:1; }
+.ai-chat-compose-actions .clear-chat-btn { flex:none; padding:0 12px; border:1px solid var(--line)!important; border-radius:11px; color:var(--txt-dim)!important; background:rgba(255,255,255,.04)!important; font-size:12px; }
+.ai-chat-busy { opacity:.65; pointer-events:none; }
+@media(max-width:460px){
+  .ai-chat-page-body { padding-left:9px; padding-right:9px; gap:7px; }
+  .ai-chat-nav { padding-left:8px; padding-right:8px; }
+  .ai-chat-nav .text-btn { min-width:64px; padding-left:3px; padding-right:3px; font-size:11px; }
+  .ai-chat-controls { grid-template-columns:minmax(0,1fr) auto auto; }
+  .ai-chat-controls #aiRoomDelete { grid-column:3; }
+  .ai-chat-controls #aiRoomRename { grid-column:2; }
+  .ai-chat-msg { max-width:96%; }
 }
 
 </style>
@@ -1589,7 +1632,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   <div class="page-viewport" id="pageViewport" aria-label="AI會議室三頁導覽">
     <div class="page-track" id="pageTrack" data-page="main">
       <section class="app-page page-settings sheet" id="sheet" data-page="settings" aria-hidden="true" role="region" aria-label="會議廳設定">
-        <header class="page-nav"><button class="text-btn" data-navigate="main" type="button" aria-label="返回主頁">← 回主頁</button><h2>會議廳設定</h2><button class="text-btn accent" id="btnSave" type="button">儲存</button></header>
+        <header class="page-nav"><button class="text-btn" data-navigate="ai-chat" type="button" aria-label="前往 AI 聊天室">AI 聊天室</button><h2>會議廳設定</h2><button class="text-btn accent" id="btnSave" type="button">儲存</button></header>
         <div class="settings-tabs" role="tablist" aria-label="設定分類"><button class="settings-tab on" id="tabKeys" data-settings-tab="keys" type="button" role="tab">🔑 金鑰與通道設定</button><button class="settings-tab" id="tabRoles" data-settings-tab="roles" type="button" role="tab">🎭 專家角色與秘書設定</button></div>
         <div class="sheet-body">
           <section class="card" data-settings-panel="keys"><h3>官方 API 金鑰 <span class="badge">僅存本機</span></h3>
@@ -1606,14 +1649,26 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.4.1</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.4.2</small></section>
+        </div>
+      </section>
+
+      <section class="app-page page-ai-chat" id="aiChatPage" data-page="ai-chat" aria-label="AI 聊天室">
+        <header class="page-nav ai-chat-nav"><button class="text-btn" data-navigate="settings" type="button">← 會議廳設定</button><h2>AI 聊天室</h2><button class="text-btn accent" data-navigate="main" type="button">前往會議室 →</button></header>
+        <div class="ai-chat-page-body">
+          <div class="ai-provider-tabs" role="tablist" aria-label="官方 AI 通道"><button type="button" data-ai-provider="openai" role="tab">ChatGPT</button><button type="button" data-ai-provider="gemini" role="tab">Gemini</button><button type="button" data-ai-provider="anthropic" role="tab">Claude</button></div>
+          <div class="ai-chat-controls"><select id="aiRoomSelect" aria-label="選擇聊天室"></select><button type="button" id="aiRoomNew" class="small-accent">＋ 新聊天室</button><button type="button" id="aiRoomRename" class="small-accent">重新命名</button><button type="button" id="aiRoomDelete" class="small-accent danger-text">刪除</button></div>
+          <div class="ai-model-row"><select id="aiModelSelect" aria-label="官方通道模型"></select><input id="aiCustomModel" type="text" placeholder="輸入自訂模型代號" hidden /></div>
+          <p class="ai-room-hint" id="aiChannelHint">僅使用此官方通道已設定的付費 API Key；聊天室資料與會議室完全分開儲存。</p>
+          <main class="ai-chat-messages" id="aiChatMessages" aria-live="polite"></main>
+          <div class="ai-chat-compose"><textarea id="aiChatInput" rows="2" placeholder="輸入訊息…（⌘/Ctrl + Enter 傳送）"></textarea><div class="ai-chat-compose-actions"><button type="button" class="clear-chat-btn" id="aiChatClear">清空目前對話</button><button type="button" class="send-btn" id="aiChatSend">傳送</button></div></div>
         </div>
       </section>
 
       <section class="app-page page-main" data-page="main" aria-label="AI會議室主頁">
         <header class="topbar">
-          <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span><span class="version-label">v3.4.1</span></div></div>
-          <div class="top-actions"><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><button class="diagnostic-top-btn" id="btnSystemCheck" type="button" aria-label="開啟系統狀態檢查" title="系統狀態檢查">檢查</button><button class="diagnostic-top-btn" id="btnForceRestart" type="button" aria-label="強制重啟" title="強制重啟">重啟</button><button class="diagnostic-top-btn high-toggle" id="modeToggle" type="button" aria-label="切換全體高階模型" aria-pressed="false" title="全體高階模型：關閉">🔥</button></div>
+          <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span><span class="version-label">v3.4.2</span></div></div>
+          <div class="top-actions"><button class="page-switch-btn" data-navigate="ai-chat" type="button" aria-label="開啟 AI 聊天室" title="AI 聊天室">AI 聊天</button><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><button class="diagnostic-top-btn" id="btnSystemCheck" type="button" aria-label="開啟系統狀態檢查" title="系統狀態檢查">檢查</button><button class="diagnostic-top-btn" id="btnForceRestart" type="button" aria-label="強制重啟" title="強制重啟">重啟</button><button class="diagnostic-top-btn high-toggle" id="modeToggle" type="button" aria-label="切換全體高階模型" aria-pressed="false" title="全體高階模型：關閉">🔥</button></div>
         </header>
         <div class="project-context project-switch-row" id="projectContext"><div class="top-control-grid"><button type="button" class="project-current-button" id="projectCurrentButton" data-navigate="projects" aria-label="開啟專案資料庫">📁 專案</button><button type="button" class="attendance-button" id="btn-experts-panel" data-action="toggle-experts">👥 專家（0/0）</button><button type="button" class="secretary-menu-button" id="btnSecretaryMenu" aria-expanded="false" aria-haspopup="menu">📋 秘書</button></div><div class="secretary-menu" id="secretaryMenu" aria-hidden="true"><button type="button" data-secretary-action="assistant">💬 對話</button><button type="button" data-secretary-action="doc">▤ 定案書</button><button type="button" data-secretary-action="secretary">📋 統整</button><button type="button" data-secretary-action="clear">⌫ 清空</button></div><div class="expert-callbar-wrap" aria-hidden="true"></div></div>
         <div class="seats" id="seatStrip" aria-hidden="true" style="display:none"></div>
@@ -1658,7 +1713,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   const LS_PROJECTS = 'sjt.projects.v1';
   const LS_HISTORY = 'sjt.history.v1';
   // v3.3.0 | 安全診斷與恢復；既有資料遷移邏輯不變
-  const APP_VERSION='3.4.1';
+  const APP_VERSION='3.4.2';
   const recentErrors = [];
   const recordRuntimeError = (error, source = 'JavaScript') => { const message = String(error?.message || error || 'Unknown error').slice(0, 240); recentErrors.push({ source, message, at: new Date().toLocaleTimeString('zh-TW', { hour12: false }) }); if (recentErrors.length > 8) recentErrors.shift(); };
   window.addEventListener('error', e => recordRuntimeError(e.error || e.message, 'JavaScript'));
@@ -1666,6 +1721,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   const HIGHEST_DISCIPLINE = '【最高紀律：嚴禁越權決策】你是專業的幕僚與資訊整理顧問，最終決策權 100% 歸屬於主持人（使用者）。\n1. 嚴禁擅自替主持人做決定、拍板定案，或自行啟動未經授權的新任務、新規格或改版。\n2. 你的核心職責是：蒐集並結構化整理主持人需要的資料、客觀分析 2～3 個可行方案的優缺點與風險（列出選項供比較），並精簡呈現關鍵數據。\n3. 每次發言的最後，必須停留在「整理完畢、等待主持人拍板」的狀態，用「【待主持人裁示】」列出你需要主持人決定的關鍵問題，將選擇權完整交還給主持人。';
   const LS_LAST_COMPLETED = 'lastCompletedRound';
   const LS_MODEL_CACHE = 'sjt.models.cache.v1';
+  const LS_AI_CHATROOMS = 'sjt.ai-chatrooms.v1';
   const MODEL_SYNC_MAX_AGE = 24 * 60 * 60 * 1000;
   const MODEL_PROXY_URL = 'https://jade-maamoul-bde3ec.netlify.app/.netlify/functions/proxy';
   const LANGUAGE_RULE = '【語言規範】你必須全程使用「台灣繁體中文」與台灣慣用語彙進行敘述與討論（嚴禁出現任何簡體字，也不要用整段英文句子回覆）。但遇到化學成分、界面活性劑原料名（如 Tween-80、Brij-76）、學術專有名詞（如 RTN、STN、ppm）、國外論壇或市售競品名稱時，請直接保留正確英文原名，不需刻意硬翻成中文。';
@@ -1696,9 +1752,9 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
     long: { range: '250–350 字', max: 1500, tip: '可以展開架構、狀態與具體例子。' }
   };
   const DEFAULT_MEMBERS = [
-    { id: 'member-creative', name: '創意發想總監', avatar: '💡', persona: '你是一位充滿好奇心的創意總監，擅長把模糊需求翻譯成令人眼睛一亮的設計概念。你會用生活觀察、類比產業與文化符號找靈感，提出 2–3 個方向鮮明的提案，並說明每個提案要解決的核心感受。你最在意這個設計有沒有靈魂。', provider: 'gemini', model: 'gemini-3.5-flash-lite', fallbackModel: 'gemini-3.5-flash-lite', lowModel: 'gemini-3.5-flash-lite', highModel: 'gemini-3.5-pro', enabled: true, customModel: '' },
-    { id: 'member-architect', name: '體驗與架構師', avatar: '🧩', persona: '你是一位資深產品設計師兼資訊架構師，思考像工程師、感受像使用者。你關注使用者旅程、資訊層級、互動回饋、無障礙與響應式排版，會把抽象創意拆成可實作的流程與畫面結構，主動補上空狀態、錯誤狀態與載入狀態。你最在意使用者能不能一次就懂、一次就完成。', provider: 'anthropic', model: 'claude-sonnet-4-5', fallbackModel: 'gemini-3.5-flash-lite', lowModel: 'claude-3-5-haiku-latest', highModel: 'claude-opus-4-1', enabled: true, customModel: '' },
-    { id: 'member-critic', name: '嚴格評審與落地顧問', avatar: '⚖️', persona: '你是一位嚴格的設計評審與落地顧問，專門找出隱含假設、風險、成本與驗收標準不明確的地方，並將討論收斂成可執行的規格與優先順序。你語氣直接但建設性，習慣用「風險 → 影響 → 建議」結構，必要時明確說這個先不要做。你最在意能不能在合理成本內真的上線。', provider: 'openai', model: 'gpt-4o-mini', fallbackModel: 'gemini-3.5-flash-lite', lowModel: 'gpt-4o-mini', highModel: 'gpt-4.1', enabled: true, customModel: '' }
+    { id: 'member-creative', name: '創意發想總監', avatar: '💡', persona: '你是一位充滿好奇心的創意總監，擅長把模糊需求翻譯成令人眼睛一亮的設計概念。你會用生活觀察、類比產業與文化符號找靈感，提出 2–3 個方向鮮明的提案，並說明每個提案要解決的核心感受。你最在意這個設計有沒有靈魂。', provider: 'gemini', model: 'gemini-3.5-flash-lite', lowModel: 'gemini-3.5-flash-lite', highModel: 'gemini-3.5-pro', enabled: true, customModel: '' },
+    { id: 'member-architect', name: '體驗與架構師', avatar: '🧩', persona: '你是一位資深產品設計師兼資訊架構師，思考像工程師、感受像使用者。你關注使用者旅程、資訊層級、互動回饋、無障礙與響應式排版，會把抽象創意拆成可實作的流程與畫面結構，主動補上空狀態、錯誤狀態與載入狀態。你最在意使用者能不能一次就懂、一次就完成。', provider: 'anthropic', model: 'claude-sonnet-4-5', lowModel: 'claude-3-5-haiku-latest', highModel: 'claude-opus-4-1', enabled: true, customModel: '' },
+    { id: 'member-critic', name: '嚴格評審與落地顧問', avatar: '⚖️', persona: '你是一位嚴格的設計評審與落地顧問，專門找出隱含假設、風險、成本與驗收標準不明確的地方，並將討論收斂成可執行的規格與優先順序。你語氣直接但建設性，習慣用「風險 → 影響 → 建議」結構，必要時明確說這個先不要做。你最在意能不能在合理成本內真的上線。', provider: 'openai', model: 'gpt-4o-mini', lowModel: 'gpt-4o-mini', highModel: 'gpt-4.1', enabled: true, customModel: '' }
   ];
   const TEAM_SEAWATER_EXTRAS = [
     { id: 'member-seawater-formulation', name: '配方與材料工程師', avatar: '🧪', persona: '你是一位海水配方與材料工程師，專長是鹽度、離子平衡、添加物相容性、材料耐腐蝕與長期穩定性。請用可驗證的參數、測試方法與風險邏輯提出建議。', provider: 'gemini', model: 'gemini-3.5-flash-lite', lowModel: 'gemini-3.5-flash-lite', highModel: 'gemini-3.5-pro', enabled: true },
@@ -1776,7 +1832,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   function providerHasKey(provider, source = draft || settings) { if (provider.startsWith('channel:')) return channelHasKey((source.channels || []).find(c => c.id === provider.slice(8))); return !!String(source.keys?.[provider] || '').trim(); }
   function syncButtonText(busy = false) { return busy ? '同步中…' : '🔄 同步最新免費模型'; }
 
-  function defaultSettings() { return { mode: 'free', keys: { gemini: '', openai: '', anthropic: '' }, channels: [], members: DEFAULT_MEMBERS.map(x => ({ ...x })), assistant: { provider: 'gemini', model: 'gemini-3.5-flash-lite', persona: '你是使用者的專屬設計研究助理，擅長查資料、分析數據、整理思路與提出可驗證的建議。', highModel: 'gemini-3.5-pro' }, composerHeight: 36, rounds: 2, length: 'normal', searchEngine: { provider: 'google', customUrl: '' }, secretary: { enabled: true, interval: 5, provider: 'gemini', model: 'gemini-3.5-flash-lite', persona: '你是一位專業的會議秘書，請客觀統整截至目前為止所有專家的核心共識、尚未解決的爭議點、已確定的技術參數與下一步討論方向，條列式清晰呈現。' }, teams: [], activeTeamId: 'team-seawater' }; }
+  function defaultSettings() { return { keys: { gemini: '', openai: '', anthropic: '' }, channels: [], members: DEFAULT_MEMBERS.map(x => ({ ...x })), assistant: { provider: 'gemini', model: 'gemini-3.5-flash-lite', persona: '你是使用者的專屬設計研究助理，擅長查資料、分析數據、整理思路與提出可驗證的建議。', highModel: 'gemini-3.5-pro' }, composerHeight: 36, rounds: 2, length: 'normal', searchEngine: { provider: 'google', customUrl: '' }, secretary: { enabled: true, interval: 5, provider: 'gemini', model: 'gemini-3.5-flash-lite', persona: '你是一位專業的會議秘書，請客觀統整截至目前為止所有專家的核心共識、尚未解決的爭議點、已確定的技術參數與下一步討論方向，條列式清晰呈現。' }, teams: [], activeTeamId: 'team-seawater' }; }
   function normalizeTeam(raw, fallback) {
     const base = fallback || {};
     const rawMembers = Array.isArray(raw?.members) ? raw.members : [];
@@ -1862,7 +1918,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
     const base = defaultSettings();
     try {
       const parsed = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{}');
-      const saved = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+      const saved = stripRemovedSettingsFields(parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {});
       const oldSeats = saved.seats || [];
       const legacyMembers = Array.isArray(saved.members) ? saved.members : base.members.map((m, i) => ({ ...m, ...(oldSeats[i] || {}) }));
       const migratedMembers = (legacyMembers.length ? legacyMembers : base.members).concat(legacyMembers.length ? [] : TEAM_SEAWATER_EXTRAS).slice(0, 10);
@@ -1878,7 +1934,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   }
   function normalizeChannelBase(raw) { let url = String(raw || '').trim().replace(/\/+$/, ''); if (/sambanova\.ai/i.test(url)) return 'https://api.sambanova.ai/v1'; if (/mistral\.ai/i.test(url)) return 'https://api.mistral.ai/v1'; return url; }
   function normalizeChannel(c) { const raw = c && typeof c === 'object' ? c : {}; const id = raw.id || raw.providerId || 'channel-' + uid(); const key = String(raw.key || raw.apiKey || '').trim(); const model = String(raw.model || raw.defaultModel || '').trim(); const models = Array.from(new Set([...(Array.isArray(raw.models) ? raw.models : []), model].map(x => String(x || '').trim()).filter(Boolean))); return { id, providerId: id, name: String(raw.name || '未命名通道').trim(), baseUrl: normalizeChannelBase(raw.baseUrl), key, apiKey: key, model: model || models[0] || '', defaultModel: model || models[0] || '', models, useProxy: raw.useProxy !== false, enabled: raw.enabled !== false }; }
-  function normalizeMember(m, fallback) { const raw = m && typeof m === 'object' ? m : {}; const safeFallback = fallback && typeof fallback === 'object' ? fallback : DEFAULT_MEMBERS[0]; const provider = raw.provider || (raw.providerId ? 'channel:' + raw.providerId : 'gemini'); const isChannel = provider.startsWith('channel:'); const lowRaw = raw.lowModel || raw.model || raw.customModel || (isChannel ? '' : safeFallback.lowModel || safeFallback.model || 'gemini-3.5-flash-lite'); const low = migrateModel(lowRaw); const defaultHigh = provider === 'anthropic' ? 'claude-opus-4-1' : provider === 'openai' ? 'gpt-4.1' : 'gemini-3.5-pro'; const high = migrateModel(raw.highModel || (isChannel ? '' : defaultHigh || safeFallback.highModel)); return { ...safeFallback, ...raw, id: raw.id || safeFallback.id || 'member-' + uid(), name: raw.name || safeFallback.name || '新 AI 成員', avatar: raw.avatar || '🤖', persona: raw.persona || safeFallback.persona || '', provider, providerId: provider.startsWith('channel:') ? provider.slice(8) : '', model: low, lowModel: low, highModel: high, customModel: raw.customModel || '', enabled: raw.enabled !== false }; }
+  function normalizeMember(m, fallback) { const raw = m && typeof m === 'object' ? m : {}; const safeFallback = fallback && typeof fallback === 'object' ? fallback : DEFAULT_MEMBERS[0]; const provider = raw.provider || (raw.providerId ? 'channel:' + raw.providerId : 'gemini'); const isChannel = provider.startsWith('channel:'); const lowRaw = raw.lowModel || raw.model || raw.customModel || (isChannel ? '' : safeFallback.lowModel || safeFallback.model || 'gemini-3.5-flash-lite'); const low = migrateModel(lowRaw); const defaultHigh = provider === 'anthropic' ? 'claude-opus-4-1' : provider === 'openai' ? 'gpt-4.1' : 'gemini-3.5-pro'; const high = migrateModel(raw.highModel || (isChannel ? '' : defaultHigh || safeFallback.highModel)); const normalized = { ...safeFallback, ...raw, id: raw.id || safeFallback.id || 'member-' + uid(), name: raw.name || safeFallback.name || '新 AI 成員', avatar: raw.avatar || '🤖', persona: raw.persona || safeFallback.persona || '', provider, providerId: provider.startsWith('channel:') ? provider.slice(8) : '', model: low, lowModel: low, highModel: high, customModel: raw.customModel || '', enabled: raw.enabled !== false }; delete normalized.fallbackModel; delete normalized.billingMode; return normalized; }
   function saveSettings() { const team = settings.teams?.find(t => t.id === settings.activeTeamId); if (team) { team.members = settings.members; team.assistant = settings.assistant; team.secretary = settings.secretary; } localStorage.setItem(LS_SETTINGS, JSON.stringify(settings)); }
 
   function defaultSession() { return { messages: [], confirmedDecisions: [], meetingHistory: [], topic: '', round: 0, projectId: '', privateChats: {}, updatedAt: 0 }; }
@@ -2012,7 +2068,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   function migrateAndReload() { migrateLegacyStorage(); toast('已完成防空白資料檢查，準備重新載入…'); setTimeout(() => window.location.reload(), 180); }
 
   function closeTransientLayers() { setLayerOpen('#privateChatModal', false); setLayerOpen('#quickEditModal', false); setLayerOpen('#docModal', false); setLayerOpen('#previewModal', false); setLayerOpen('#inspirationModal', false); setExpertsPanel(false); setTeamPicker(false); $('#secretaryMenu')?.classList.remove('open'); $('#secretaryMenu')?.setAttribute('aria-hidden', 'true'); rt.privateTarget = null; document.body.style.overflow = ''; }
-  function setPage(page) { const next = ['settings', 'main', 'projects'].includes(page) ? page : 'main'; rt.page = next; const track = $('#pageTrack'); if (track) { track.dataset.page = next; track.style.transform = ''; track.style.transition = ''; } $('#sheet')?.setAttribute('aria-hidden', next === 'settings' ? 'false' : 'true'); $('#projectModal')?.setAttribute('aria-hidden', next === 'projects' ? 'false' : 'true'); if (next !== 'main') closeTransientLayers(); if (next === 'main') $('#input')?.blur(); }
+  function setPage(page) { const next = ['settings', 'ai-chat', 'main', 'projects'].includes(page) ? page : 'main'; rt.page = next; const track = $('#pageTrack'); if (track) { track.dataset.page = next; track.style.transform = ''; track.style.transition = ''; } $('#sheet')?.setAttribute('aria-hidden', next === 'settings' ? 'false' : 'true'); $('#projectModal')?.setAttribute('aria-hidden', next === 'projects' ? 'false' : 'true'); if (next !== 'main') closeTransientLayers(); if (next === 'main') $('#input')?.blur(); }
   function bindPageSwipe() {
     const viewport = document.querySelector('#pageViewport');
     const track = document.querySelector('#pageTrack');
@@ -2023,7 +2079,8 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
     let currentDx = 0;
     let dragging = false;
 
-    const baseOffset = page => page === 'settings' ? 0 : page === 'projects' ? -66.666667 : -33.333333;
+    const pageIndex = page => ({ settings: 0, 'ai-chat': 1, main: 2, projects: 3 }[page] ?? 2);
+    const baseOffset = page => -pageIndex(page) * 25;
 
     viewport.addEventListener('touchstart', e => {
       const touch = e.touches[0];
@@ -2044,7 +2101,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
         currentDx = dx;
         track.style.transition = 'none';
         const width = viewport.clientWidth || window.innerWidth || 1;
-        const pct = Math.max(-66.666667, Math.min(0, baseOffset(rt.page) + (dx / width) * 33.333333));
+        const pct = Math.max(-75, Math.min(0, baseOffset(rt.page) + (dx / width) * 25));
         track.style.transform = 'translateX(' + pct + '%)';
       }
     }, { passive: false });
@@ -2055,12 +2112,13 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
       track.style.transition = '';
       track.style.transform = '';
       if (Math.abs(currentDx) > 50) {
-        if (rt.page === 'main') {
-          if (currentDx < 0) openProjects();
-          else openSettings();
-        } else {
-          setPage('main');
-        }
+        const index = pageIndex(rt.page);
+        const nextIndex = clamp(index + (currentDx < 0 ? 1 : -1), 0, 3);
+        const pages = ['settings', 'ai-chat', 'main', 'projects'];
+        const nextPage = pages[nextIndex];
+        if (nextPage === 'projects') openProjects();
+        else if (nextPage === 'settings') openSettings();
+        else setPage(nextPage);
       }
       currentDx = 0;
     };
@@ -2100,11 +2158,74 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   async function fetchGroqModels(key) { if (!key) return []; const data = await fetchModelJSON('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + key.trim().replace(/[\r\n\s]+/g, '') } }, { provider: 'Groq' }); return normalizeCatalog((data?.data || []).filter(x => !/whisper/i.test(x.id || '')).map(x => ({ id: x.id, vision: false }))); }
   async function fetchCohereModels(key) { if (!key) return []; const headers = { Authorization: 'Bearer ' + key.trim().replace(/[\r\n\s]+/g, ''), 'Content-Type': 'application/json' }; const body = JSON.stringify({ url: 'https://api.cohere.com/v1/models', headers, body: {} }); const data = await fetchModelJSON(MODEL_PROXY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, { provider: 'Cohere' }); return normalizeCatalog((data?.models || data?.data || []).filter(x => (x.endpoints || []).some(e => /chat/i.test(typeof e === 'string' ? e : e?.name || ''))).map(x => ({ id: x.name || x.id, vision: false }))); }
   function channelsForSource(source) { return (source.channels || []).filter(c => channelHasKey(c) && modelKindForChannel(c)); }
-  function latestModelForProvider(provider) { const cache = readModelCache(); const kind = provider.startsWith('channel:') ? provider : provider; const cached = cache.providers[kind]?.models || []; if (cached[0]?.id) return cached[0].id; if (provider === 'openai') return 'gpt-4.1-mini'; if (provider === 'anthropic') return 'claude-sonnet-4-6'; if (provider === 'gemini') return 'gemini-2.5-flash'; return ''; }
+  function latestModelForProvider(provider) { if (!['openai','anthropic','gemini'].includes(provider)) return ''; const cache = readModelCache(); const cached = (cache.providers[provider]?.models || []).filter(x => x?.id && !/:free\b|\bfree\b/i.test(x.id)); if (cached[0]?.id) return cached[0].id; if (provider === 'openai') return 'gpt-4.1-mini'; if (provider === 'anthropic') return 'claude-sonnet-4-6'; if (provider === 'gemini') return 'gemini-2.5-flash'; return ''; }
   function isModelNotFound(error) { return Number(error?.meta?.status) === 404 || /\b404\b|model not found|not_found|model_not_found/i.test(String(error?.message || '')); }
-  async function syncAllConfiguredModels(force = false, silent = false) { if (rt.modelSyncBusy) return { skipped: true }; const old = readModelCache(); if (!force && old.updatedAt && Date.now() - old.updatedAt < MODEL_SYNC_MAX_AGE) return { skipped: true }; const source = draft || settings; if (draft) { draft.keys.gemini = $('#keyGemini')?.value.trim() || draft.keys.gemini; draft.keys.openai = $('#keyOpenai')?.value.trim() || draft.keys.openai; draft.keys.anthropic = $('#keyAnthropic')?.value.trim() || draft.keys.anthropic; } const buttons = ['#btnSyncModelsKeys', '#btnSyncModelsRoles'].map(x => $(x)).filter(Boolean); buttons.forEach(b => { b.disabled = true; b.textContent = syncButtonText(true); }); const jobs = {}; const add = (key, label, fn) => { if (key) jobs[label] = fn; }; add(String(source.keys?.openai || '').trim(), 'openai', () => fetchOpenAIModels(String(source.keys.openai).trim())); add(String(source.keys?.anthropic || '').trim(), 'anthropic', () => fetchAnthropicModels(String(source.keys.anthropic).trim())); add(String(source.keys?.gemini || '').trim(), 'gemini', () => fetchGeminiModels(String(source.keys.gemini).trim())); (source.channels || []).filter(channelHasKey).forEach(c => { jobs[`channel:${c.id}`] = () => fetchCustomModels(c); }); if (!Object.keys(jobs).length) { buttons.forEach(b => { b.disabled = false; b.textContent = syncButtonText(false); }); return { skipped: true, results: [] }; } rt.modelSyncBusy = true; const results = await Promise.all(Object.entries(jobs).map(async ([provider, job]) => { try { const models = await job(); return { provider, models, ok: models.length > 0 }; } catch (error) { return { provider, models: [], ok: false, error }; } })); const cache = { ...old, providers: { ...old.providers }, updatedAt: old.updatedAt }; results.forEach(result => { if (result.ok) cache.providers[result.provider] = { models: result.models, syncedAt: Date.now() }; }); if (results.some(x => x.ok)) cache.updatedAt = Date.now(); writeModelCache(cache); if (draft) { renderEditors(); renderAssistantEditor(); renderSecretaryEditor(); } rt.modelSyncBusy = false; buttons.forEach(b => { b.disabled = false; b.textContent = syncButtonText(false); }); const success = results.filter(x => x.ok).length; const failed = results.filter(x => !x.ok); if (!silent) toast(`模型同步完成：${success}/${results.length} 個已填金鑰通道成功${failed.length ? `，${failed.map(x => x.provider).join('、')}失敗（保留舊清單）` : ''}`, 4200); return { results, success, failed }; }
+  async function syncAllConfiguredModels(force = false, silent = false) { if (rt.modelSyncBusy) return { skipped: true }; const old = readModelCache(); if (!force && old.updatedAt && Date.now() - old.updatedAt < MODEL_SYNC_MAX_AGE) return { skipped: true }; const source = draft || settings; if (draft) { draft.keys.gemini = $('#keyGemini')?.value.trim() || draft.keys.gemini; draft.keys.openai = $('#keyOpenai')?.value.trim() || draft.keys.openai; draft.keys.anthropic = $('#keyAnthropic')?.value.trim() || draft.keys.anthropic; } const buttons = ['#btnSyncModelsKeys', '#btnSyncModelsRoles'].map(x => $(x)).filter(Boolean); buttons.forEach(b => { b.disabled = true; b.textContent = syncButtonText(true); }); const jobs = {}; const add = (key, label, fn) => { if (key) jobs[label] = fn; }; add(String(source.keys?.openai || '').trim(), 'openai', () => fetchOpenAIModels(String(source.keys.openai).trim())); add(String(source.keys?.anthropic || '').trim(), 'anthropic', () => fetchAnthropicModels(String(source.keys.anthropic).trim())); add(String(source.keys?.gemini || '').trim(), 'gemini', () => fetchGeminiModels(String(source.keys.gemini).trim())); (source.channels || []).filter(channelHasKey).forEach(c => { jobs[`channel:${c.id}`] = () => fetchCustomModels(c); }); if (!Object.keys(jobs).length) { buttons.forEach(b => { b.disabled = false; b.textContent = syncButtonText(false); }); return { skipped: true, results: [] }; } rt.modelSyncBusy = true; const results = await Promise.all(Object.entries(jobs).map(async ([provider, job]) => { try { const models = await job(); return { provider, models, ok: models.length > 0 }; } catch (error) { return { provider, models: [], ok: false, error }; } })); const cache = { ...old, providers: { ...old.providers }, updatedAt: old.updatedAt }; results.forEach(result => { if (result.ok) cache.providers[result.provider] = { models: result.models, syncedAt: Date.now() }; }); if (results.some(x => x.ok)) cache.updatedAt = Date.now(); writeModelCache(cache); if (draft) { renderEditors(); renderAssistantEditor(); renderSecretaryEditor(); } if ($('#aiRoomSelect')) renderAIChat(); rt.modelSyncBusy = false; buttons.forEach(b => { b.disabled = false; b.textContent = syncButtonText(false); }); const success = results.filter(x => x.ok).length; const failed = results.filter(x => !x.ok); if (!silent) toast(`模型同步完成：${success}/${results.length} 個已填金鑰通道成功${failed.length ? `，${failed.map(x => x.provider).join('、')}失敗（保留舊清單）` : ''}`, 4200); return { results, success, failed }; }
   async function syncChannelModels(provider, button) { const source=draft||settings; const c=provider.startsWith('channel:') ? (source.channels||[]).find(x=>x.id===provider.slice(8)) : null; const kind=c&&modelKindForChannel(c); if(!kind && provider!=='gemini') return toast('此通道沒有可同步的官方模型端點'); if(button){button.disabled=true;button.textContent='同步中…';} try { const models=provider==='gemini' ? await fetchGeminiModels(String(source.keys?.gemini||'').trim()) : kind==='groq' ? await fetchGroqModels(String(c.key||'').trim()) : kind==='cohere' ? await fetchCohereModels(String(c.key||'').trim()) : await fetchOpenRouterModels(); if(models?.length){const cache=readModelCache(); cache.providers[provider==='gemini'?'gemini':`channel:${c.id}`]={models,syncedAt:Date.now()}; cache.updatedAt=Date.now(); writeModelCache(cache); if(draft){renderEditors();renderAssistantEditor();renderSecretaryEditor();} toast('模型已同步');} else toast('未取得模型，沿用內建清單');} catch(e){toast('同步失敗，沿用內建清單');} finally{if(button){button.disabled=false;button.textContent='🔄 同步模型';}} }
   async function syncLatestModels({ force = false, silent = false } = {}) { return syncAllConfiguredModels(force, silent); }
+
+  /* ---------- v3.4.2 isolated official-provider chatrooms ---------- */
+  const AI_PROVIDERS = ['openai', 'gemini', 'anthropic'];
+  const AI_PROVIDER_LABELS = { openai: 'ChatGPT', gemini: 'Gemini', anthropic: 'Claude' };
+  function blankAIChatState() { return { provider: 'openai', rooms: { openai: [], gemini: [], anthropic: [] }, active: { openai: '', gemini: '', anthropic: '' } }; }
+  function loadAIChatrooms() {
+    const base = blankAIChatState();
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_AI_CHATROOMS) || 'null');
+      if (!raw || typeof raw !== 'object') return base;
+      base.provider = AI_PROVIDERS.includes(raw.provider) ? raw.provider : 'openai';
+      for (const provider of AI_PROVIDERS) {
+        const rooms = Array.isArray(raw.rooms?.[provider]) ? raw.rooms[provider] : [];
+        base.rooms[provider] = rooms.filter(x => x && typeof x === 'object').map((x, i) => ({ id: String(x.id || `ai-room-${provider}-${uid()}`), title: String(x.title || `聊天室 ${i + 1}`), model: String(x.model || defaultAIModel(provider)), messages: Array.isArray(x.messages) ? x.messages.filter(m => m && ['user','assistant'].includes(m.role)).map(m => ({ role: m.role, text: String(m.text || ''), ts: Number(m.ts) || Date.now(), error: m.error === true, detail: String(m.detail || '') })) : [], updatedAt: Number(x.updatedAt) || Date.now() }));
+        base.active[provider] = base.rooms[provider].some(x => x.id === raw.active?.[provider]) ? raw.active[provider] : (base.rooms[provider][0]?.id || '');
+      }
+      return base;
+    } catch { return base; }
+  }
+  let aiChatState = loadAIChatrooms();
+  function saveAIChatrooms() { try { localStorage.setItem(LS_AI_CHATROOMS, JSON.stringify(aiChatState)); } catch (e) { toast('AI 聊天室儲存空間不足，請匯出或清理瀏覽器空間'); } }
+  function defaultAIModel(provider) { return latestModelForProvider(provider) || (provider === 'openai' ? 'gpt-4.1-mini' : provider === 'anthropic' ? 'claude-sonnet-4-6' : 'gemini-2.5-flash'); }
+  function activeAIRoom(provider = aiChatState.provider) { return aiChatState.rooms[provider]?.find(x => x.id === aiChatState.active[provider]) || null; }
+  function ensureAIRoom(provider = aiChatState.provider) { if (!AI_PROVIDERS.includes(provider)) provider = 'openai'; aiChatState.rooms[provider] ||= []; let room = activeAIRoom(provider); if (!room) { room = { id: 'ai-room-' + uid(), title: '新聊天室', model: defaultAIModel(provider), messages: [], updatedAt: Date.now() }; aiChatState.rooms[provider].unshift(room); aiChatState.active[provider] = room.id; saveAIChatrooms(); } return room; }
+  function aiChatModelOptions(provider, selected) {
+    const rows = modelEntriesFor(provider, selected).filter(x => x?.id && !/:free\b|\bfree\b/i.test(x.id));
+    const seen = new Set(); const unique = rows.filter(x => !seen.has(x.id) && seen.add(x.id));
+    if (selected && !/:free\b|\bfree\b/i.test(selected) && !unique.some(x => x.id === selected)) unique.unshift({ id: selected, label: selected });
+    return unique.map(x => `<option value="${esc(x.id)}">${esc(x.id)}</option>`).join('') + '<option value="__custom__">✏️ 自訂模型代號…</option>';
+  }
+  function renderAIChat() {
+    if (!$('#aiRoomSelect')) return;
+    const provider = aiChatState.provider; const room = ensureAIRoom(provider);
+    $$('[data-ai-provider]').forEach(b => { const on = b.dataset.aiProvider === provider; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const select = $('#aiRoomSelect'); select.innerHTML = aiChatState.rooms[provider].map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join(''); select.value = room.id;
+    const modelSelect = $('#aiModelSelect'); const models = aiChatModelOptions(provider, room.model); modelSelect.innerHTML = models; const match = [...modelSelect.options].some(x => x.value === room.model); modelSelect.value = match ? room.model : '__custom__';
+    const custom = $('#aiCustomModel'); custom.hidden = modelSelect.value !== '__custom__'; custom.value = modelSelect.value === '__custom__' ? room.model : '';
+    const keyReady = !!String(settings.keys?.[provider] || '').trim(); $('#aiChannelHint').textContent = keyReady ? `目前通道：${AI_PROVIDER_LABELS[provider]} 官方 API · 僅使用已設定金鑰；不會切換到免費模型或其他通道。` : `目前通道：${AI_PROVIDER_LABELS[provider]} 官方 API · 尚未設定此通道金鑰；請至會議廳設定填入。此聊天室不會改用其他通道。`;
+    $('#aiChatMessages').innerHTML = room.messages.length ? room.messages.map(m => `<div class="ai-chat-msg ${m.role}${m.error ? ' error' : ''}"><span class="ai-chat-meta">${m.role === 'user' ? '我' : AI_PROVIDER_LABELS[provider]} · ${new Date(m.ts).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}</span>${esc(m.text)}${m.error ? `<details><summary>展開 API 錯誤細節</summary><code>${esc(m.detail || m.text)}</code></details>` : ''}</div>`).join('') : '<div class="ai-chat-empty">這是獨立 AI 聊天室。選擇官方通道、模型後即可開始對話；內容不會寫入會議室紀錄。</div>';
+    const msgBox = $('#aiChatMessages'); msgBox.scrollTop = msgBox.scrollHeight;
+  }
+  function setAIProvider(provider) { if (!AI_PROVIDERS.includes(provider)) return; aiChatState.provider = provider; ensureAIRoom(provider); saveAIChatrooms(); renderAIChat(); }
+  function createAIRoom() { const provider = aiChatState.provider; const n = aiChatState.rooms[provider].length + 1; const room = { id: 'ai-room-' + uid(), title: `聊天室 ${n}`, model: defaultAIModel(provider), messages: [], updatedAt: Date.now() }; aiChatState.rooms[provider].unshift(room); aiChatState.active[provider] = room.id; saveAIChatrooms(); renderAIChat(); $('#aiChatInput').focus(); }
+  function renameAIRoom() { const room = activeAIRoom(); if (!room) return; const title = prompt('請輸入聊天室名稱', room.title); if (title?.trim()) { room.title = title.trim().slice(0, 60); room.updatedAt = Date.now(); saveAIChatrooms(); renderAIChat(); } }
+  function deleteAIRoom() { const provider = aiChatState.provider; const room = activeAIRoom(); if (!room || !confirm(`刪除「${room.title}」及其獨立對話紀錄？`)) return; aiChatState.rooms[provider] = aiChatState.rooms[provider].filter(x => x.id !== room.id); aiChatState.active[provider] = aiChatState.rooms[provider][0]?.id || ''; ensureAIRoom(provider); saveAIChatrooms(); renderAIChat(); }
+  function clearAIRoom() { const room = activeAIRoom(); if (!room || !room.messages.length) return toast('目前聊天室沒有對話'); if (!confirm(`清空「${room.title}」的對話紀錄？聊天室與模型設定會保留。`)) return; room.messages = []; room.updatedAt = Date.now(); saveAIChatrooms(); renderAIChat(); }
+  async function sendAIChat() {
+    const room = activeAIRoom(); const provider = aiChatState.provider; const text = $('#aiChatInput').value.trim(); if (!room || !text || rt.aiChatBusy) return;
+    const key = String(settings.keys?.[provider] || '').trim(); if (!key) { renderAIChat(); return toast(`尚未設定 ${AI_PROVIDER_LABELS[provider]} 官方 API Key；不會回退其他通道。`, 4000); }
+    const chosenModel = $('#aiModelSelect').value === '__custom__' ? $('#aiCustomModel').value.trim() : $('#aiModelSelect').value;
+    if (!chosenModel) return toast('請選擇或輸入模型代號'); if (/:free\b|\bfree\b/i.test(chosenModel)) return toast('AI 聊天室僅允許官方付費模型代號；未送出請求。'); room.model = chosenModel;
+    const userText = text; $('#aiChatInput').value = ''; room.messages.push({ role: 'user', text: userText, ts: Date.now() }); room.updatedAt = Date.now(); saveAIChatrooms(); renderAIChat();
+    rt.aiChatBusy = true; $('#aiChatPage')?.classList.add('ai-chat-busy'); $('#aiChatSend').textContent = '處理中…';
+    try {
+      const transcriptText = room.messages.slice(0, -1).map(m => `${m.role === 'user' ? '使用者' : AI_PROVIDER_LABELS[provider]}：${m.text}`).join('\n\n');
+      const prompt = `${transcriptText ? `【聊天室先前對話】\n${transcriptText}\n\n` : ''}【使用者最新訊息】\n${userText}\n\n請承接對話並直接回覆使用者最新訊息。`;
+      const request = { provider, model: chosenModel, key };
+      const answer = provider === 'openai' ? await callOpenAI(request, '你是使用者的 AI 助理，請以繁體中文清楚回答。', prompt, null, 2048, .7) : provider === 'anthropic' ? await callAnthropic(request, '你是使用者的 AI 助理，請以繁體中文清楚回答。', prompt, null, 2048, .7) : await callGemini(request, '你是使用者的 AI 助理，請以繁體中文清楚回答。', prompt, null, 2048, .7);
+      room.messages.push({ role: 'assistant', text: answer, ts: Date.now() });
+    } catch (e) {
+      const detail = String(e?.message || e || 'Unknown API error'); room.messages.push({ role: 'assistant', text: 'API 呼叫失敗；未切換通道或模型。請展開查看錯誤細節。', detail, error: true, ts: Date.now() });
+    } finally { room.updatedAt = Date.now(); saveAIChatrooms(); rt.aiChatBusy = false; $('#aiChatPage')?.classList.remove('ai-chat-busy'); $('#aiChatSend').textContent = '傳送'; renderAIChat(); }
+  }
 
   /* ---------- UI rendering ---------- */
   function renderProjectSelect() { const sel = $('#projectSelect'); if (sel) { sel.innerHTML = '<option value="">不載入專案背景</option>' + projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); sel.value = activeProjectId || ''; } const button = $('#projectCurrentButton'); if (button) button.textContent = selectedProject() ? `📁 ${selectedProject().name}⌄` : '📁 未載入專案⌄'; }
@@ -2200,7 +2321,8 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   function exportBackup() { const blob = new Blob([backupString()], { type: 'application/json;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ai-meeting-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('完整備份已下載'); }
   function copyBackup() { copyText(backupString()).then(() => toast('備份代碼已複製')); }
   function importBackup(raw) { try { const data = JSON.parse(raw); if (!data || !data.settings || !Array.isArray(data.projects)) throw new Error('Invalid backup format'); settings = loadSettingsFrom(data.settings); projects = data.projects; history = Array.isArray(data.history) ? data.history : []; if (data.session) Object.assign(state, defaultSession(), data.session); saveSettings(); saveProjects(); saveHistory(); saveSession(); location.reload(); } catch (e) { toast(`ERROR [Backup]: ${e.message || 'Invalid JSON backup'}`, 5200); } }
-  function loadSettingsFrom(saved) { const base = defaultSettings(); const legacyMembers = Array.isArray(saved.members) ? saved.members : base.members; const teams = Array.isArray(saved.teams) && saved.teams.length ? saved.teams.map(t => normalizeTeam(t, { assistant: base.assistant, secretary: base.secretary })) : [normalizeTeam({ id: 'team-seawater', name: '🌊 海水研發團隊', members: legacyMembers, assistant: saved.assistant, secretary: saved.secretary }, { assistant: base.assistant, secretary: base.secretary }), templateTeam('business'), templateTeam('general')]; const activeTeamId = teams.some(t => t.id === saved.activeTeamId) ? saved.activeTeamId : teams[0].id; const activeTeam = teams.find(t => t.id === activeTeamId) || teams[0]; return { ...base, ...saved, teams, activeTeamId, assistant: { ...base.assistant, ...(activeTeam.assistant || {}) }, composerHeight: clamp(parseInt(saved.composerHeight, 10) || 36, 36, 1200), keys: { ...base.keys, ...(saved.keys || {}) }, channels: Array.isArray(saved.channels) ? saved.channels.map(normalizeChannel) : [], members: activeTeam.members, searchEngine: { ...base.searchEngine, ...(saved.searchEngine || {}) }, secretary: { ...base.secretary, ...(activeTeam.secretary || {}) } }; }
+  function stripRemovedSettingsFields(value) { if (Array.isArray(value)) return value.map(stripRemovedSettingsFields); if (!value || typeof value !== 'object') return value; const clean = {}; Object.entries(value).forEach(([key, item]) => { if (key !== 'billingMode' && key !== 'fallbackModel') clean[key] = stripRemovedSettingsFields(item); }); return clean; }
+  function loadSettingsFrom(saved) { saved = stripRemovedSettingsFields(saved && typeof saved === 'object' ? saved : {}); const base = defaultSettings(); const legacyMembers = Array.isArray(saved.members) ? saved.members : base.members; const teams = Array.isArray(saved.teams) && saved.teams.length ? saved.teams.map(t => normalizeTeam(t, { assistant: base.assistant, secretary: base.secretary })) : [normalizeTeam({ id: 'team-seawater', name: '🌊 海水研發團隊', members: legacyMembers, assistant: saved.assistant, secretary: saved.secretary }, { assistant: base.assistant, secretary: base.secretary }), templateTeam('business'), templateTeam('general')]; const activeTeamId = teams.some(t => t.id === saved.activeTeamId) ? saved.activeTeamId : teams[0].id; const activeTeam = teams.find(t => t.id === activeTeamId) || teams[0]; return { ...base, ...saved, teams, activeTeamId, assistant: { ...base.assistant, ...(activeTeam.assistant || {}) }, composerHeight: clamp(parseInt(saved.composerHeight, 10) || 36, 36, 1200), keys: { ...base.keys, ...(saved.keys || {}) }, channels: Array.isArray(saved.channels) ? saved.channels.map(normalizeChannel) : [], members: activeTeam.members, searchEngine: { ...base.searchEngine, ...(saved.searchEngine || {}) }, secretary: { ...base.secretary, ...(activeTeam.secretary || {}) } }; }
   function saveMeeting(silent = false) { if (!state.messages.length) return toast('目前沒有可存檔的會議'); const snapshot = { id: uid(), savedAt: Date.now(), projectId: activeProjectId, topic: state.topic || '未命名會議', projectName: selectedProject()?.name || '未載入專案', messages: JSON.parse(JSON.stringify(state.messages)), confirmedDecisions: JSON.parse(JSON.stringify(state.confirmedDecisions || [])) }; history.unshift(snapshot); history = history.slice(0, 50); if (!Array.isArray(state.meetingHistory)) state.meetingHistory = []; state.meetingHistory.unshift(snapshot); state.meetingHistory = state.meetingHistory.slice(0, 30); saveHistory(); saveCurrentProject(); renderHistory(); if (!silent) toast('本次會議已存檔'); }
   function renderHistory() { const box = $('#historyList'); if (!box) return; box.innerHTML = history.length ? history.map(h => `<article class="history-item"><strong>${esc(h.topic)}</strong><span>${esc(h.projectName)} · ${new Date(h.savedAt).toLocaleString()}</span><div><button class="text-btn accent" data-load-history="${esc(h.id)}" type="button">載入</button><button class="text-btn danger-text" data-delete-history="${esc(h.id)}" type="button">刪除</button></div></article>`).join('') : '<p class="hint">尚未存檔任何會議。</p>'; }
   async function loadMeeting(id) { const h = history.find(x => x.id === id); if (!h) return; if (h.projectId && h.projectId !== activeProjectId && projects.some(p => p.id === h.projectId)) await switchProject(h.projectId); state.messages = JSON.parse(JSON.stringify(h.messages || [])); state.topic = h.topic || ''; state.round = 0; saveSession(); renderChat(); setPage('main'); toast('已載入歷史會議'); }
@@ -2223,11 +2345,11 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
 
   function apiError(provider, model, status, detail, url) { const e = new Error(`ERROR [${provider}/${model}] HTTP ${status || 'NETWORK'}: ${detail || 'Unknown API error'}${url ? ` | URL: ${url}` : ''}`); e.meta = { provider, model, status, detail }; return e; }
   function unsupportedParameter400(detail) { return /unsupported parameter|unknown field|not supported with this model/i.test(String(detail || '')); }
-  function stripOptionalRequestParams(options) { try { const body = JSON.parse(options?.body || '{}'); delete body.temperature; delete body.top_p; delete body.presence_penalty; delete body.frequency_penalty; delete body.max_tokens; if (body.generationConfig) { delete body.generationConfig.temperature; delete body.generationConfig.topP; delete body.generationConfig.maxOutputTokens; delete body.generationConfig.thinkingConfig; } return { ...options, body: JSON.stringify(body) }; } catch { return options; } }
+  function stripOptionalRequestParams(options) { try { const body = JSON.parse(options?.body || '{}'); delete body.temperature; delete body.top_p; delete body.top_k; delete body.presence_penalty; delete body.frequency_penalty; if (body.generationConfig) { delete body.generationConfig.temperature; delete body.generationConfig.topP; delete body.generationConfig.topK; delete body.generationConfig.thinkingConfig; } return { ...options, body: JSON.stringify(body) }; } catch { return options; } }
   async function requestJSON(url, options, meta, allowRetry = true) { let res; try { res = await fetch(url, options); } catch (e) { if (e.name === 'AbortError') throw e; throw apiError(meta.provider, meta.model, 'NETWORK', `Network request failed: ${e.message}`, url); } if (res.status === 503 && allowRetry) { await new Promise(resolve => setTimeout(resolve, 3000)); return requestJSON(url, options, meta, false); } const raw = await res.text(); let data = null; try { data = raw ? JSON.parse(raw) : null; } catch { data = { raw }; } const detail = data?.error?.message || data?.message || data?.error || raw || res.statusText; if (res.status === 400 && allowRetry && unsupportedParameter400(detail)) return requestJSON(url, stripOptionalRequestParams(options), meta, false); if (!res.ok) throw apiError(meta.provider, meta.model, res.status, String(detail), url); return data; }
   function reasoningModel(model) { return /^(gpt-5|o1|o3|o4)|reasoning/i.test(String(model || '').toLowerCase()); }
   function openAIRequestBody(model, system, prompt, maxTokens, temperature, attachments, provider = 'openai') { const reasoning = reasoningModel(model); const messages = [{ role: reasoning ? 'developer' : 'system', content: system }, { role: 'user', content: openAIContent(prompt, attachments, model, provider) }]; const body = { model, messages }; if (reasoning) body.max_completion_tokens = Math.max(Number(maxTokens) || 0, 4096); else { body.max_tokens = Number.isFinite(Number(maxTokens)) && Number(maxTokens) > 0 ? Math.trunc(Number(maxTokens)) : 1000; body.temperature = temperature ?? .85; } return body; }
-  function anthropicRequestBody(model, system, prompt, maxTokens, temperature, attachments, thinking = false) { const content = attachments?.some(a => a.kind === 'image') ? [{ type: 'text', text: prompt }, ...attachments.filter(a => a.kind === 'image' && a.data).map(a => ({ type: 'image', source: { type: 'base64', media_type: a.mime, data: String(a.data).split(',')[1] || '' } }))] : prompt; const body = { model, max_tokens: Number.isFinite(Number(maxTokens)) && Number(maxTokens) > 0 ? Math.trunc(Number(maxTokens)) : 2048, system: String(system || ''), messages: [{ role: 'user', content }] }; if (!thinking) body.temperature = temperature ?? .85; return body; }
+  function anthropicRequestBody(model, system, prompt, maxTokens, temperature, attachments, thinking = false) { const content = attachments?.some(a => a.kind === 'image') ? [{ type: 'text', text: prompt }, ...attachments.filter(a => a.kind === 'image' && a.data).map(a => ({ type: 'image', source: { type: 'base64', media_type: a.mime, data: String(a.data).split(',')[1] || '' } }))] : prompt; const parsed = Number(maxTokens); const body = { model, max_tokens: Number.isFinite(parsed) && parsed > 0 ? Math.trunc(parsed) : 2048, system: String(system || ''), messages: [{ role: 'user', content }] }; if (!thinking) body.temperature = temperature ?? .85; return body; }
 
   async function callGemini(r, system, prompt, signal, maxTokens, temperature, attachments = []) { if (!r.key) throw apiError('Gemini', r.model, 'NO_KEY', 'Missing Google Gemini API key'); const apiKey = r.key.trim(); const isExpressKey = /^AQ\./i.test(apiKey); const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(r.model)}:generateContent`; const body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: prompt }, ...imageParts(attachments)] }] }; if (!isExpressKey) { const reasoning = /gemini-(?:2\.5|3)/i.test(r.model); body.generationConfig = { temperature: temperature ?? .85, topP: .95, maxOutputTokens: reasoning && Number(maxTokens || 0) < 2048 ? 4096 : (Number(maxTokens) || 1000) }; if (/^gemini-3.*flash/i.test(r.model)) body.generationConfig.thinkingConfig = { thinkingBudget: 0 }; } const headers = { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }; const data = await requestJSON(url, { method: 'POST', headers, body: JSON.stringify(body), signal }, { provider: 'Gemini', model: r.model }); const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim(); if (!text) throw apiError('Gemini', r.model, data?.candidates?.[0]?.finishReason || 200, 'Empty response or blocked content'); return text; }
 
@@ -2247,7 +2369,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   function setKeyTestStatus(provider, status, detail = '') { const el = $(`[data-key-test-status="${provider}"]`); if (!el) return; el.className = `key-test-status ${status}`; el.textContent = detail || status; rt.keyTests[provider] = { status, detail, model: testModelFor(provider), at: Date.now() }; }
   function clearKeyTestStatus(provider) { const el = $(`[data-key-test-status="${provider}"]`); if (el) { el.className = 'key-test-status idle'; el.textContent = 'idle'; } delete rt.keyTests[provider]; }
   async function testProviderKey(provider) { const input = $(`#key${provider[0].toUpperCase()}${provider.slice(1)}`); const key = input?.value.trim() || ''; if (!key) return setKeyTestStatus(provider, 'error', 'error：未填入金鑰'); const button = $(`[data-test-key="${provider}"]`); const model = testModelFor(provider); setKeyTestStatus(provider, 'testing', 'testing'); if (button) button.disabled = true; const started = performance.now(); try { const r = { provider, model, key }; if (provider === 'gemini') await callGemini(r, 'Reply only with OK.', 'hi', null, 5, 0); else if (provider === 'openai') await callOpenAI(r, '', 'hi', null, 5, 0); else await callAnthropic(r, '', 'hi', null, 5, 0); setKeyTestStatus(provider, 'success', `連線正常 · ${Math.round(performance.now()-started)}ms · ${model}`); } catch (e) { setKeyTestStatus(provider, 'error', `error：${e.meta?.status || 'NETWORK'} · ${e.meta?.detail || e.message}`); } finally { if (button) button.disabled = false; } }
-  async function callResolved(r, system, prompt, signal, maxTokens, temperature, attachments = [], allow404Retry = true) { try { if (r.provider === 'gemini') return await callGemini(r, system, prompt, signal, maxTokens, temperature, attachments); if (r.provider === 'openai') return await callOpenAI(r, system, prompt, signal, maxTokens, temperature, attachments); if (r.provider === 'anthropic') return await callAnthropic(r, system, prompt, signal, maxTokens, temperature, attachments); return await callCustom(r, system, prompt, signal, maxTokens, temperature, attachments); } catch (error) { const latest = allow404Retry && isModelNotFound(error) ? latestModelForProvider(r.provider) : ''; if (latest && latest !== r.model) { const previous = r.model; r.model = latest; r.modelSwitchedFrom = previous; return callResolved(r, system, prompt, signal, maxTokens, temperature, attachments, false); } throw error; } }
+  async function callResolved(r, system, prompt, signal, maxTokens, temperature, attachments = [], allow404Retry = true) { try { if (r.provider === 'gemini') return await callGemini(r, system, prompt, signal, maxTokens, temperature, attachments); if (r.provider === 'openai') return await callOpenAI(r, system, prompt, signal, maxTokens, temperature, attachments); if (r.provider === 'anthropic') return await callAnthropic(r, system, prompt, signal, maxTokens, temperature, attachments); return await callCustom(r, system, prompt, signal, maxTokens, temperature, attachments); } catch (error) { const latest = allow404Retry && isModelNotFound(error) && providerHasKey(r.provider) ? latestModelForProvider(r.provider) : ''; if (latest && latest !== r.model && !/:free\b|\bfree\b/i.test(latest)) { const previous = r.model; r.model = latest; r.modelSwitchedFrom = previous; return callResolved(r, system, prompt, signal, maxTokens, temperature, attachments, false); } throw error; } }
 
   /* ---------- Prompt and meeting engine ---------- */
   function transcript() { return transcriptForRound(null); }
@@ -2461,7 +2583,13 @@ ${a.text}
     const expertsButton = $('#btn-experts-panel'); if (expertsButton) { expertsButton.onclick = e => { if (e.__expertsHandled) return; e.preventDefault(); e.stopPropagation(); e.__expertsHandled = true; toggleExpertsPanel(); }; } else { console.warn('[AI會議室] 專家按鈕 #btn-experts-panel 不存在'); }
     $('#expertAttendanceModal')?.addEventListener('click', e => { if (e.target.matches('[data-close-attendance], .attendance-scrim')) { setExpertsPanel(false); return; } if (e.target.closest('#btnAllAttend')) { ensureSelection(); const members = currentTeamMembers(); const allAttending = members.length > 0 && members.every(m => rt.selection[m.id]?.attend); members.forEach(m => { rt.selection[m.id].attend = !allAttending; }); saveCheckpoint(); saveSession(); renderExpertControls(); toast(allAttending ? '已取消全體發言' : '目前團隊全員已取得發言權'); return; } const attendId = e.target.closest('[data-toggle-attend]')?.dataset.toggleAttend; const tierId = e.target.closest('[data-toggle-tier]')?.dataset.toggleTier; const privateId = e.target.closest('[data-private-member]')?.dataset.privateMember; const moveButton = e.target.closest('[data-move-member]'); if (moveButton) { const id = moveButton.dataset.moveMember; const from = settings.members.findIndex(m => m.id === id); const to = from + (moveButton.dataset.direction === 'up' ? -1 : 1); if (from >= 0 && to >= 0 && to < settings.members.length) { [settings.members[from], settings.members[to]] = [settings.members[to], settings.members[from]]; if (rt.busy) { const currentRound = rt.queue[rt.qi]?.round || state.round; const future = queueFor(settings.rounds, selectedAttendees()).filter(t => t.round > currentRound); rt.queue = rt.queue.slice(0, rt.qi + 1).concat(future); } saveSettings(); saveCurrentProject(); renderExpertControls(); toast('已更新專家發言順序，下一輪套用'); } return; } if (privateId) return openPrivateChat('member', privateId); if (attendId) { const selected = rt.selection[attendId]; if (selected.attend && selectedAttendees().length <= 1) return toast('至少需要一位出席專家'); selected.attend = !selected.attend; saveCheckpoint(); saveSession(); renderExpertControls(); } if (tierId && rt.selection[tierId]?.attend) { rt.selection[tierId].tier = rt.selection[tierId].tier === 'high' ? 'low' : 'high'; renderExpertControls(); } if (e.target.closest('#btnAllHigh')) { selectedAttendees().forEach(m => { rt.selection[m.id].tier = 'high'; }); renderExpertControls(); } if (e.target.closest('#btnPanelQuickEdit')) { setExpertsPanel(false); openSettings('roles'); } });
     const expertCallbar = $('#expertCallbar'); if (expertCallbar) expertCallbar.onclick = e => { if (e.target.closest('[data-open-assistant]')) { openPrivateChat('assistant', 'assistant'); return; } const privateId = e.target.closest('[data-private-member]')?.dataset.privateMember; if (privateId) { openPrivateChat('member', privateId); return; } const attendId = e.target.closest('[data-toggle-attend]')?.dataset.toggleAttend; const tierId = e.target.closest('[data-toggle-tier]')?.dataset.toggleTier; if (attendId) { ensureSelection(); const selected = rt.selection[attendId]; const currently = selected.attend; if (currently && selectedAttendees().length <= 1) { toast('至少需要一位出席專家'); return; } selected.attend = !currently; saveCheckpoint(); saveSession(); renderExpertControls(); return; } if (tierId) { ensureSelection(); const selected = rt.selection[tierId]; if (selected.attend) { selected.tier = selected.tier === 'high' ? 'low' : 'high'; renderExpertControls(); } return; } if (e.target.closest('#btnAllHigh')) { ensureSelection(); selectedAttendees().forEach(m => { rt.selection[m.id].tier = 'high'; }); renderExpertControls(); toast('已將目前出席專家切換為 🔥'); } };
-    $$('[data-navigate]').forEach(e => e.onclick = () => setPage(e.dataset.navigate)); $$('[data-settings-tab]').forEach(e => e.onclick = () => setSettingsTab(e.dataset.settingsTab)); $('#btnCreateProject')?.addEventListener('click', createProject); $('#btnMergeProject')?.addEventListener('click', mergeDocToProject); $('#btnClear')?.addEventListener('click', () => { if (confirm('清空前先自動儲存本次會議，確定繼續？')) { if (state.messages.length) saveMeeting(); state.messages = []; state.topic = ''; state.round = 0; saveSession(); renderChat(); status('idle'); } });
+    $$('[data-navigate]').forEach(e => e.onclick = () => { const page = e.dataset.navigate; if (page === 'settings') openSettings(); else if (page === 'projects') openProjects(); else { if (page === 'ai-chat') renderAIChat(); setPage(page); } }); $$('[data-settings-tab]').forEach(e => e.onclick = () => setSettingsTab(e.dataset.settingsTab));
+    $$('[data-ai-provider]').forEach(b => b.onclick = () => setAIProvider(b.dataset.aiProvider));
+    $('#aiRoomSelect')?.addEventListener('change', e => { aiChatState.active[aiChatState.provider] = e.target.value; saveAIChatrooms(); renderAIChat(); });
+    $('#aiRoomNew')?.addEventListener('click', createAIRoom); $('#aiRoomRename')?.addEventListener('click', renameAIRoom); $('#aiRoomDelete')?.addEventListener('click', deleteAIRoom); $('#aiChatClear')?.addEventListener('click', clearAIRoom); $('#aiChatSend')?.addEventListener('click', sendAIChat);
+    $('#aiChatInput')?.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendAIChat(); } });
+    $('#aiModelSelect')?.addEventListener('change', e => { const room = activeAIRoom(); if (!room) return; const custom = $('#aiCustomModel'); custom.hidden = e.target.value !== '__custom__'; if (e.target.value !== '__custom__') { room.model = e.target.value; saveAIChatrooms(); } else { custom.value = ''; custom.focus(); } });
+    $('#aiCustomModel')?.addEventListener('input', e => { const room = activeAIRoom(); if (room && e.target.value.trim()) { room.model = e.target.value.trim(); saveAIChatrooms(); } }); $('#btnCreateProject')?.addEventListener('click', createProject); $('#btnMergeProject')?.addEventListener('click', mergeDocToProject); $('#btnClear')?.addEventListener('click', () => { if (confirm('清空前先自動儲存本次會議，確定繼續？')) { if (state.messages.length) saveMeeting(); state.messages = []; state.topic = ''; state.round = 0; saveSession(); renderChat(); status('idle'); } });
     $('#btnAdoptInspiration')?.addEventListener('click', adoptInspiration); $$('[data-close="inspiration"]').forEach(e => e.onclick = () => setLayerOpen('#inspirationModal', false));
     $('#btnPrivateSend').onclick = sendPrivateMessage; $('#btnPrivateNewProject').onclick = startNewProjectIdea; $('#privateInput').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendPrivateMessage(); } }; $('#btnPrivatePublish').onclick = sendPrivateToMeeting; $('#btnPrivateClear').onclick = () => { if (confirm('清空這個 1對1 私聊？')) clearPrivateChat(); }; $('#privateHighToggle').onchange = () => {}; $$('[data-close="private"]').forEach(e => e.onclick = closePrivateChat); $('#chat').addEventListener('scroll', updateJumpLatest); $('#btnJumpLatest').onclick = () => { $('#chat').scrollTo({ top: $('#chat').scrollHeight, behavior: 'smooth' }); updateJumpLatest(); }; $('#btnSend').onclick = () => rt.interjecting ? sendInterject() : rt.rulingWaiting ? sendChairRuling() : rt.busy ? (rt.paused ? resume() : pause()) : startMeeting(); $('#btnInterject').onclick = beginInterject; $('#btnIndependentMode').onclick = () => { rt.independentMode = !rt.independentMode; updateUI(); toast(rt.independentMode ? '已切換為獨立盲評模式' : '已切回接力激盪模式'); };
     $('#btnAttach').onclick = () => $('#fileInput').click(); $('#fileInput').onchange = e => { addFiles(e.target.files); e.target.value = ''; }; $('#attachmentStrip').onclick = e => { const id = e.target.dataset.removeAttachment; if (id) { rt.attachments = rt.attachments.filter(a => a.id !== id); renderAttachments(); } };
@@ -2488,7 +2616,7 @@ $('#btnSyncModelsKeys').onclick = () => syncLatestModels({ force: true }); $('#b
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); rt.installPrompt = e; const installButton = $('#btnInstall'); if (installButton) installButton.style.display = ''; }); bindClick('#btnInstall', async () => { if (rt.installPrompt) { rt.installPrompt.prompt(); await rt.installPrompt.userChoice; rt.installPrompt = null; } else toast('iPhone：請使用 Safari 分享 → 加入主畫面'); }); bindKeyboardViewportRecovery(); bindComposerResize(); bindPageSwipe();
   }
 
-  function init() { const legacyMessages = Array.isArray(state.messages) ? state.messages.slice() : []; if (!projects.length && legacyMessages.length) { const legacyProject = { id: 'project-legacy-' + uid(), name: '舊會議室（升級搬遷）', background: '', updatedAt: Date.now() }; projects.push(legacyProject); saveProjects(); } activeProjectId = localStorage.getItem('activeProjectId') || state.projectId || projects[0]?.id || ''; if (activeProjectId && !projects.some(p => p.id === activeProjectId)) activeProjectId = projects[0]?.id || ''; if (activeProjectId) { loadProjectRoom(activeProjectId); saveActiveProjectId(); } migrateLegacyProjectMessages(legacyMessages); ensureSelection(); renderProjectSelect(); renderTeamSwitcher(); renderExpertControls(); renderChat(); bind(); bindResilience(); setTimeout(() => syncAllConfiguredModels(false, true), 350); if (state.draft && !$('#input').value) { $('#input').value = state.draft; $('#input').dispatchEvent(new Event('input')); } setPage('main'); updateUI(); if (!navigator.onLine) showOffline('offline'); if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); if (!settings.keys.gemini && !settings.channels.length) setTimeout(() => toast('向右滑到設定填入 Gemini Key 或新增自訂通道', 4200), 700); }
+  function init() { const legacyMessages = Array.isArray(state.messages) ? state.messages.slice() : []; if (!projects.length && legacyMessages.length) { const legacyProject = { id: 'project-legacy-' + uid(), name: '舊會議室（升級搬遷）', background: '', updatedAt: Date.now() }; projects.push(legacyProject); saveProjects(); } activeProjectId = localStorage.getItem('activeProjectId') || state.projectId || projects[0]?.id || ''; if (activeProjectId && !projects.some(p => p.id === activeProjectId)) activeProjectId = projects[0]?.id || ''; if (activeProjectId) { loadProjectRoom(activeProjectId); saveActiveProjectId(); } migrateLegacyProjectMessages(legacyMessages); ensureSelection(); renderProjectSelect(); renderTeamSwitcher(); renderExpertControls(); renderChat(); ensureAIRoom(aiChatState.provider); renderAIChat(); bind(); bindResilience(); setTimeout(() => syncAllConfiguredModels(false, true), 350); if (state.draft && !$('#input').value) { $('#input').value = state.draft; $('#input').dispatchEvent(new Event('input')); } setPage('main'); updateUI(); if (!navigator.onLine) showOffline('offline'); if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); if (!settings.keys.gemini && !settings.keys.openai && !settings.keys.anthropic && !settings.channels.length) setTimeout(() => toast('請至會議廳設定填入官方 API Key；AI 聊天室不會使用免費或備援通道', 4200), 700); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.__SJT = { state, settings, projects, rt };
 })();
