@@ -1682,7 +1682,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
           <section class="card" data-settings-panel="roles"><h3>📋 會議秘書設定</h3><div class="model-legend">🧠 推理　✏️ 繪圖　👁️ 可看圖　⚠️ 建議更換</div><label class="switch-row"><span>啟用自動會議秘書</span><input id="secretaryEnabled" type="checkbox" /></label><label class="field"><span>每隔幾輪統整一次</span><input id="secretaryInterval" type="number" min="1" max="20" step="1" inputmode="numeric" /></label><label class="field"><span>秘書 API 通道</span><div class="provider-sync-row"><select id="secretaryProvider"></select><button type="button" class="mini-btn" data-sync-channel="gemini">🔄 同步模型</button></div></label><label class="field"><span>秘書模型</span><select id="secretaryModel"></select><input class="custom-model-input" data-custom-for="secretaryModel" hidden placeholder="輸入自訂模型代號" /></label><label class="field"><span>秘書人設提示詞</span><textarea id="secretaryPersona" rows="5"></textarea></label></section>
           <section class="card" data-settings-panel="roles"><h3>會議規則</h3><label class="field"><span>討論輪數（每位出席成員發言次數）</span><input id="roundsInput" type="number" min="1" max="8" step="1" inputmode="numeric" /></label><label class="field"><span>發言長度上限</span><select id="lengthSelect"><option value="short">精簡（約 80–120 字）</option><option value="normal">標準（約 150–220 字）</option><option value="long">深入（約 250–350 字）</option></select></label></section>
           <section class="card" data-settings-panel="keys"><h3>資料備份與還原</h3><div class="backup-actions"><button class="ghost-btn" id="btnExportBackup" type="button">⬇️ 匯出全部設定與專案</button><button class="ghost-btn" id="btnCopyBackup" type="button">複製備份代碼</button></div><label class="field"><span>貼上備份代碼（JSON）</span><textarea id="backupText" rows="4" placeholder="將備份 JSON 貼在這裡，再按匯入還原"></textarea></label><div class="backup-actions"><button class="ghost-btn" id="btnImportBackupText" type="button">⬆️ 匯入貼上的備份</button><button class="ghost-btn" id="btnImportBackupFile" type="button">選擇 JSON 檔</button><input id="backupFileInput" type="file" accept="application/json,.json" hidden /></div><p class="hint">備份檔包含 API 金鑰、成員、通道、專案、對話與歷史會議，請妥善保管。</p></section>
-          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.4.6</small></section>
+          <section class="card" data-settings-panel="keys"><h3>資料與版本</h3><button class="ghost-btn" id="btnInstall" type="button" style="display:none;margin-bottom:10px">加入主畫面（安裝成 App）</button><button class="ghost-btn danger" id="btnWipe" type="button">清除所有設定與會議紀錄</button><p class="hint">所有設定、API Key、成員、通道、專案與對話都保存在目前瀏覽器的 LocalStorage。</p><small class="app-version">v3.4.7</small></section>
         </div>
       </section>
 
@@ -1697,7 +1697,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
 
       <section class="app-page page-main" data-page="main" aria-label="AI會議室主頁">
         <header class="topbar">
-          <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span><span class="version-label">v3.4.6</span></div></div>
+          <div class="brand"><div class="logo">AI</div><div class="brand-text"><h1>AI會議室</h1><span class="sub" id="statusLine">待命中 · 等待你的設計需求</span><span class="version-label">v3.4.7</span></div></div>
           <div class="top-actions"><button class="page-switch-btn" data-navigate="ai-chat" type="button" aria-label="開啟 AI 聊天室" title="AI 聊天室">AI 聊天</button><button class="page-switch-btn icon-only" data-navigate="settings" type="button" aria-label="開啟設定" title="設定">⚙</button><button class="diagnostic-top-btn" id="btnSystemCheck" type="button" aria-label="開啟系統狀態檢查" title="系統狀態檢查">檢查</button><button class="diagnostic-top-btn" id="btnForceRestart" type="button" aria-label="強制重啟" title="強制重啟">重啟</button><button class="diagnostic-top-btn high-toggle" id="modeToggle" type="button" aria-label="切換全體高階模型" aria-pressed="false" title="全體高階模型：關閉">🔥</button></div>
         </header>
         <div class="project-context project-switch-row" id="projectContext"><div class="top-control-grid"><button type="button" class="project-current-button" id="projectCurrentButton" data-navigate="projects" aria-label="開啟專案資料庫">📁 專案</button><button type="button" class="attendance-button" id="btn-experts-panel" data-action="toggle-experts">👥 專家（0/0）</button><button type="button" class="secretary-menu-button" id="btnSecretaryMenu" aria-expanded="false" aria-haspopup="menu">📋 秘書</button></div><div class="secretary-menu" id="secretaryMenu" aria-hidden="true"><button type="button" data-secretary-action="assistant">💬 對話</button><button type="button" data-secretary-action="doc">▤ 定案書</button><button type="button" data-secretary-action="secretary">📋 統整</button><button type="button" data-secretary-action="clear">⌫ 清空</button></div><div class="expert-callbar-wrap" aria-hidden="true"></div></div>
@@ -1747,7 +1747,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   const LS_SUPABASE_CONFIG = 'sjt.supabase.config.v1';
   const LS_SUPABASE_QUEUE = 'sjt.supabase.pending.v1';
   // v3.3.0 | 安全診斷與恢復；既有資料遷移邏輯不變
-  const APP_VERSION='3.4.6';
+  const APP_VERSION='3.4.7';
   const recentErrors = [];
   let supabasePendingPreview = null;
   const supabaseWriteLocks = new Set();
@@ -2223,10 +2223,8 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   /* ---------- v3.4.6 isolated official-provider chatrooms ---------- */
   const AI_PROVIDERS = ['openai', 'gemini', 'anthropic'];
   const AI_PROVIDER_LABELS = { openai: 'ChatGPT', gemini: 'Gemini', anthropic: 'Claude' };
+  function getRoomDisplayName(room) { const name=String(room?.name??'').trim(); const provider=AI_PROVIDERS.includes(room?.provider)?room.provider:'openai'; return name || `${AI_PROVIDER_LABELS[provider]} 聊天室`; }
   function blankAIChatState() { return { provider: 'openai', rooms: { openai: [], gemini: [], anthropic: [] }, active: { openai: '', gemini: '', anthropic: '' } }; }
-  function isGeneratedAIChatroomName(value) { const name=String(value??'').trim(); return /^(?:ChatGPT|Gemini|Claude)\s*聊天室(?:\s+\d+)?$/i.test(name) || /^聊天室(?:\s+\d+)?$/.test(name); }
-  function getCustomAIChatroomName(room) { const explicit=String(room?.customName??'').trim(); if(explicit)return explicit; for(const candidate of [room?.name,room?.title]){const name=String(candidate??'').trim();if(name&&!isGeneratedAIChatroomName(name))return name;}return ''; }
-  function getAIChatroomDisplayName(room) { const custom=getCustomAIChatroomName(room); if(custom)return custom; const provider=AI_PROVIDERS.includes(room?.provider)?room.provider:'openai'; return `${AI_PROVIDER_LABELS[provider]} 聊天室`; }
   function loadAIChatrooms() {
     const base = blankAIChatState();
     try {
@@ -2235,7 +2233,13 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
       base.provider = AI_PROVIDERS.includes(raw.provider) ? raw.provider : 'openai';
       for (const provider of AI_PROVIDERS) {
         const rooms = Array.isArray(raw.rooms?.[provider]) ? raw.rooms[provider] : [];
-        base.rooms[provider] = rooms.filter(x => x && typeof x === 'object').map((x, i) => ({ id: String(x.id || `ai-room-${provider}-${uid()}`), customName:getCustomAIChatroomName(x), title:getCustomAIChatroomName(x)||`${AI_PROVIDER_LABELS[provider]} 聊天室`, name:getCustomAIChatroomName(x)||`${AI_PROVIDER_LABELS[provider]} 聊天室`, provider, model: String(x.model || defaultAIModel(provider)), systemPrompt: String(x.systemPrompt || ''), messages: Array.isArray(x.messages) ? x.messages.filter(m => m && ['user','assistant'].includes(m.role)).map(m => ({ role: m.role, text: String(m.text || ''), ts: Number(m.ts) || Date.now(), error: m.error === true, detail: String(m.detail || ''), attachments: Array.isArray(m.attachments) ? m.attachments.map(a => ({ name:String(a.name||''),kind:a.kind==='image'?'image':'text',mime:String(a.mime||''),size:Number(a.size)||0 })) : [] })) : [], updatedAt: Number(x.updatedAt) || Date.now(), autoUploadSupabase:x.autoUploadSupabase===true, supabaseSyncStatus:['synced','pending','no-data'].includes(x.supabaseSyncStatus)?x.supabaseSyncStatus:'' }));
+        base.rooms[provider] = rooms.filter(x => x && typeof x === 'object').map((x, i) => {
+          const isGenerated = value => /^(?:(?:ChatGPT|Gemini|Claude)\s*聊天室(?:\s+\d+)?|聊天室(?:\s+\d+)?)$/i.test(String(value ?? '').trim());
+          const explicitName = String(x.customName ?? '').trim();
+          const legacyName = [x.name, x.title].map(v => String(v ?? '').trim()).find(v => v && !isGenerated(v)) || '';
+          const name = explicitName || legacyName;
+          return { id: String(x.id || `ai-room-${provider}-${uid()}`), customName: name, title: name || `${AI_PROVIDER_LABELS[provider]} 聊天室`, name, provider, model: String(x.model || defaultAIModel(provider)), systemPrompt: String(x.systemPrompt || ''), messages: Array.isArray(x.messages) ? x.messages.filter(m => m && ['user','assistant'].includes(m.role)).map(m => ({ role: m.role, text: String(m.text || ''), ts: Number(m.ts) || Date.now(), error: m.error === true, detail: String(m.detail || ''), attachments: Array.isArray(m.attachments) ? m.attachments.map(a => ({ name:String(a.name||''),kind:a.kind==='image'?'image':'text',mime:String(a.mime||''),size:Number(a.size)||0 })) : [] })) : [], updatedAt: Number(x.updatedAt) || Date.now(), autoUploadSupabase:x.autoUploadSupabase===true, supabaseSyncStatus:['synced','pending','no-data'].includes(x.supabaseSyncStatus)?x.supabaseSyncStatus:'' };
+        });
         base.active[provider] = base.rooms[provider].some(x => x.id === raw.active?.[provider]) ? raw.active[provider] : (base.rooms[provider][0]?.id || '');
       }
       return base;
@@ -2245,17 +2249,17 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   let aiChatPendingAttachments = [];
   let aiChatModalMode = 'settings';
   let aiChatModalRoomId = '';
-  function saveAIChatrooms() { try { for(const provider of AI_PROVIDERS)for(const room of (aiChatState.rooms[provider]||[])){const custom=getCustomAIChatroomName(room);room.customName=custom;room.title=custom||`${AI_PROVIDER_LABELS[provider]} 聊天室`;room.name=room.title;room.provider=provider;} localStorage.setItem(LS_AI_CHATROOMS, JSON.stringify(aiChatState)); } catch (e) { toast('AI 聊天室儲存空間不足，請匯出或清理瀏覽器空間'); } }
+  function saveAIChatrooms() { try { for(const provider of AI_PROVIDERS)for(const room of (aiChatState.rooms[provider]||[])){const name=String(room.name??'').trim()||String(room.customName??'').trim();room.name=name;room.customName=name;room.title=name||`${AI_PROVIDER_LABELS[provider]} 聊天室`;room.provider=provider;} localStorage.setItem(LS_AI_CHATROOMS, JSON.stringify(aiChatState)); } catch (e) { toast('AI 聊天室儲存空間不足，請匯出或清理瀏覽器空間'); } }
   function defaultAIModel(provider) { return latestModelForProvider(provider) || (provider === 'openai' ? 'gpt-4.1-mini' : provider === 'anthropic' ? 'claude-sonnet-4-6' : 'gemini-2.5-flash'); }
   function activeAIRoom(provider = aiChatState.provider) { return aiChatState.rooms[provider]?.find(x => x.id === aiChatState.active[provider]) || null; }
-  function ensureAIRoom(provider = aiChatState.provider) { if (!AI_PROVIDERS.includes(provider)) provider = 'openai'; aiChatState.rooms[provider] ||= []; let room = activeAIRoom(provider); if (!room) { room = { id: 'ai-room-' + uid(), customName:'', title: `${AI_PROVIDER_LABELS[provider]} 聊天室`, name: `${AI_PROVIDER_LABELS[provider]} 聊天室`, provider, model: defaultAIModel(provider), systemPrompt: '', messages: [], updatedAt: Date.now(), autoUploadSupabase:false, supabaseSyncStatus:'' }; aiChatState.rooms[provider].unshift(room); aiChatState.active[provider] = room.id; saveAIChatrooms(); } return room; }
+  function ensureAIRoom(provider = aiChatState.provider) { if (!AI_PROVIDERS.includes(provider)) provider = 'openai'; aiChatState.rooms[provider] ||= []; let room = activeAIRoom(provider); if (!room) { room = { id: 'ai-room-' + uid(), title: `${AI_PROVIDER_LABELS[provider]} 聊天室`, name: '', customName:'', provider, model: defaultAIModel(provider), systemPrompt: '', messages: [], updatedAt: Date.now(), autoUploadSupabase:false, supabaseSyncStatus:'' }; aiChatState.rooms[provider].unshift(room); aiChatState.active[provider] = room.id; saveAIChatrooms(); } return room; }
   function allAIRooms() { return AI_PROVIDERS.flatMap(provider => (aiChatState.rooms[provider] || []).map(room => ({ ...room, provider }))); }
   function aiChatModelOptions(provider, selected) { const rows = modelEntriesFor(provider, selected).filter(x => x?.id && !/:free\b|\bfree\b/i.test(x.id)); const seen = new Set(); const unique = rows.filter(x => !seen.has(x.id) && seen.add(x.id)); if (selected && !/:free\b|\bfree\b/i.test(selected) && !unique.some(x => x.id === selected)) unique.push({ id: selected, label: selected, legacy:true }); return unique.map(x => `<option value="${esc(x.id)}">${esc(x.id)}</option>`).join('') + '<option value="__custom__">✏️ 自訂模型代號…</option>'; }
   function renderAIChat() {
     if (!$('#aiRoomSelect')) return;
     const provider = aiChatState.provider; const room = ensureAIRoom(provider);
     const select = $('#aiRoomSelect');
-    select.innerHTML = allAIRooms().map(x => `<option value="${esc(x.id)}">${esc(getAIChatroomDisplayName(x))}</option>`).join(''); select.value = room.id;
+    select.innerHTML = allAIRooms().map(x => `<option value="${esc(x.id)}">${esc(getRoomDisplayName(x))}</option>`).join(''); select.value = room.id;
     const files = m => Array.isArray(m.attachments) && m.attachments.length ? `<span class="ai-chat-msg-files">📎 ${m.attachments.map(a => esc(a.name || '附件')).join('、')}</span>` : '';
     $('#aiChatMessages').innerHTML = room.messages.length ? room.messages.map(m => `<div class="ai-chat-msg ${m.role}${m.error ? ' error' : ''}"><span class="ai-chat-meta">${m.role === 'user' ? '我' : AI_PROVIDER_LABELS[provider]} · ${new Date(m.ts).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}</span>${esc(m.text)}${files(m)}${m.error ? `<details><summary>展開 API 錯誤細節</summary><code>${esc(m.detail || m.text)}</code></details>` : ''}</div>`).join('') : '<div class="ai-chat-empty">這是獨立 AI 聊天室。由上方「設定」選擇官方通道與模型；內容不會寫入會議室紀錄。</div>';
     $('#aiChatMessages').scrollTop = $('#aiChatMessages').scrollHeight;
@@ -2267,7 +2271,7 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
   function openAIChatModal(mode = 'settings') {
     aiChatModalMode = mode; const room = mode === 'settings' ? activeAIRoom() : null; aiChatModalRoomId = room?.id || ''; const provider = room?.provider || aiChatState.provider;
     $('#aiRoomModalTitle').textContent = mode === 'create' ? '建立新聊天室' : '聊天室設定';
-    $('#aiRoomProvider').value = provider; $('#aiRoomSystemPrompt').value = room ? String(room.systemPrompt ?? '') : ''; $('#aiRoomTitleInput').value = room ? getCustomAIChatroomName(room) : ''; $('#aiRoomSupabaseAuto').checked = room?.autoUploadSupabase === true; $('#aiRoomSupabaseTools').hidden = mode === 'create'; updateSupabaseScopeStatusUI('room',room?.id||'',room?.supabaseSyncStatus||''); $('#aiRoomSupabaseHistory').hidden = true;
+    $('#aiRoomProvider').value = provider; $('#aiRoomSystemPrompt').value = room ? String(room.systemPrompt ?? '') : ''; $('#aiRoomTitleInput').value = room ? String(room.name ?? '').trim() : ''; $('#aiRoomSupabaseAuto').checked = room?.autoUploadSupabase === true; $('#aiRoomSupabaseTools').hidden = mode === 'create'; updateSupabaseScopeStatusUI('room',room?.id||'',room?.supabaseSyncStatus||''); $('#aiRoomSupabaseHistory').hidden = true;
     $('#aiRoomTransferGroup').hidden = mode === 'create'; $('#aiRoomDelete').hidden = mode === 'create'; $('#aiChatClear').hidden = mode === 'create'; $('#aiRoomSave').textContent = mode === 'create' ? '建立聊天室' : '儲存設定';
     renderAIConfigModels(room?.model || defaultAIModel(provider));
     const projectSelect = $('#aiRoomTransferProject'); projectSelect.innerHTML = projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); projectSelect.value = activeProjectId || projects[0]?.id || '';
@@ -2285,9 +2289,9 @@ button:disabled{border:1px solid transparent!important;background:rgba(255,255,2
     const prompt = $('#aiRoomSystemPrompt').value; const titleInput = $('#aiRoomTitleInput').value.trim().slice(0,60); const autoUploadSupabase=$('#aiRoomSupabaseAuto')?.checked===true; if(autoUploadSupabase&&!isSupabaseConfigured()){toast('請先設定並測試 Supabase 連線；已引導至設定頁。');closeAIChatModal();openSettings('keys');return null;}
     let room = null;
     if (aiChatModalMode === 'settings') { for (const provider of AI_PROVIDERS) { room = aiChatState.rooms[provider]?.find(x => x.id === aiChatModalRoomId) || null; if (room) break; } if (!room) { toast('找不到原聊天室；設定未儲存。'); return null; } }
-    if (!room) { const ordinal = allAIRooms().length + 1; room = { id:'ai-room-' + uid(), customName:'', title:'', name:'', provider:nextProvider, model:selected, systemPrompt:prompt, messages:[], updatedAt:Date.now() }; }
+    if (!room) { const ordinal = allAIRooms().length + 1; room = { id:'ai-room-' + uid(), title:'', name:'', customName:'', provider:nextProvider, model:selected, systemPrompt:prompt, messages:[], updatedAt:Date.now() }; }
     if (room.provider !== nextProvider) { aiChatState.rooms[room.provider] = aiChatState.rooms[room.provider].filter(x => x.id !== room.id); room.provider = nextProvider; aiChatState.rooms[nextProvider].unshift(room); }
-    room.model = selected; room.systemPrompt = prompt; room.customName = titleInput; room.title = titleInput || `${AI_PROVIDER_LABELS[nextProvider]} 聊天室`; room.name = room.title; room.autoUploadSupabase=autoUploadSupabase; room.updatedAt = Date.now();
+    room.model = selected; room.systemPrompt = prompt; room.name = titleInput; room.customName = titleInput; room.title = titleInput || `${AI_PROVIDER_LABELS[nextProvider]} 聊天室`; room.autoUploadSupabase=autoUploadSupabase; room.updatedAt = Date.now();
     aiChatState.provider = nextProvider; aiChatState.active[nextProvider] = room.id; aiChatModalRoomId = room.id; saveAIChatrooms(); renderAIChat();
     if (close) closeAIChatModal();
     return room;
